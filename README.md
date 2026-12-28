@@ -22,31 +22,35 @@ Elle aime peindre des natures mortes, mais aussi aborder des thèmes sociétaux 
 
 ---
 
-## 🖼️ Contenu du site
+## Contenu du site
 
-- **Portfolio** : Galerie de peintures organisées en lignes de trois œuvres
-- **À propos** : Biographie et présentation artistique
-- **Contact** : Email et liens vers les profils sociaux de l’artiste
-- **Version bilingue** : Pages disponibles en français et en anglais
+- **Accueil** : une œuvre, les séries, un extrait de son histoire, des témoignages
+- **Portfolio** : 203 œuvres classées par série, technique, période et format
+- **À propos** : son histoire, ses expositions et ses prix
+- **Contact**
 
----
+Tout le site existe en français et en anglais (bouton EN / FR dans l'en-tête, ou lien direct avec `?lang=en`), en clair et en sombre (il suit le réglage de l'appareil, sauf si le visiteur choisit).
 
-## ⚡ Fonctionnalités techniques
-
-- **Responsive design** – compatible avec mobiles, tablettes et ordinateurs
-- **Zoom sur les peintures** – possibilité d’agrandir chaque œuvre
-- **Navigation bilingue** – switch FR/EN avec le drapeau 🇺🇸 / 🇫🇷
-- **HTML généré dynamiquement** – grâce à un script Python pour afficher toutes les peintures
-- **QR code** – pour partager facilement le site
+Chaque œuvre a sa propre page dans `oeuvres/`, avec un aperçu quand on partage le lien.
 
 ---
 
-## 🛠️ Technologies utilisées
+## Modifier le site
 
-- HTML5 / CSS3  
-- JavaScript (zoom et navigation)  
-- Python pour génération automatique du HTML des galeries  
-- Google Fonts : [Stack Sans Headline](https://fonts.google.com/specimen/Stack+Sans+Headline)
+- **Corriger une œuvre** (titre, date, série, dimensions) : tout est dans `oeuvres.js`. Ensuite, lancer `python3 generer_pages.py`.
+- **Ajouter une œuvre** : déposer la photo dans `originaux/`, lancer `python3 convertir_images.py`, coller la ligne affichée dans `oeuvres.js` et la compléter, puis lancer `python3 generer_pages.py`.
+- **Changer l'en-tête ou le pied de page** : le modifier dans les 4 pages principales, puis relancer `python3 generer_pages.py` (il les reprend de `portfolio.html`).
+- **Changer un texte** : le français est dans le HTML, l'anglais juste à côté dans `data-en="…"`.
+
+Ne pas modifier à la main `oeuvres/`, `peintures/partage/` ni `sitemap.xml` : le script les réécrit.
+
+`originaux/` contient les photos en haute définition. Le dossier reste en local et n'est pas publié. `originaux/correspondance.csv` relie les anciens noms de fichiers aux nouveaux.
+
+---
+
+## Technologies
+
+HTML, CSS et JavaScript sans framework. Python (Pillow) pour convertir les images en WebP. Police : Playfair Display.
 
 ---
 
@@ -60,8 +64,8 @@ Elle aime peindre des natures mortes, mais aussi aborder des thèmes sociétaux 
 
 ## 🔗 Liens utiles
 
-- [Version française](index.html)  
-- [Version anglaise](english/index.html)  
+- [Version française](https://yvettehallet.be/?lang=fr)  
+- [Version anglaise](https://yvettehallet.be/?lang=en)  
 
 ---
 

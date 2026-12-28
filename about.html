@@ -3,128 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>À propos – Yvette Hallet</title>
-    
+    <title data-en="About - Yvette Hallet">À propos - Yvette Hallet</title>
+    <meta name="description" content="Ses parents n’ont pas voulu qu’elle étudie l’art. Institutrice pendant plus de trente ans, Yvette Hallet est devenue peintre. Son histoire, ses expositions, ses prix.">
+    <link rel="canonical" href="https://yvettehallet.be/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Yvette Hallet">
+    <meta property="og:locale" content="fr_BE">
+    <meta property="og:title" content="L’histoire d’Yvette Hallet">
+    <meta property="og:description" content="Ses parents n’ont pas voulu qu’elle étudie l’art. Institutrice pendant plus de trente ans, Yvette Hallet est devenue peintre. Son histoire, ses expositions, ses prix.">
+    <meta property="og:url" content="https://yvettehallet.be/about.html">
+    <meta property="og:image" content="https://yvettehallet.be/peintures/partage/accueil.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff">
+    <script src="theme.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="logo/logo_black.ico">
-
-    <style>
-        /* Style pour la photo de profil (identique à la page contact) */
-        .profile-pic {
-            width: 180px; /* Un peu plus grand que sur contact pour la bio */
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-            margin: 0 auto 30px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            border: 5px solid white;
-        }
-    </style>
 </head>
 <body>
-    <header class="transparent-header">
-        <div class="header-container">
-            <a href="index.html" style="text-decoration: none;">
-                <div class="logo">
-                    <img src="logo/logo_black.png" alt="Logo Yvette Hallet" class="site-logo">
-                    <h1>Yvette Hallet</h1>
-                </div>
-            </a>
-            <nav class="nav-links">
-                <a href="portfolio.html">Portfolio</a>
-                <a href="about.html">À propos</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-        </div>
+    <header class="entete">
+        <a href="index.html" class="logo">
+            <img src="logo/logo_black.png" alt="">
+            <span>Yvette Hallet</span>
+        </a>
+        <nav class="menu">
+            <a href="portfolio.html">Portfolio</a>
+            <a href="about.html" aria-current="page" data-en="About">À propos</a>
+            <a href="contact.html">Contact</a>
+            <button type="button" class="theme-btn" aria-label="Mode sombre" data-en-aria-label="Dark mode"><svg class="lune" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="soleil" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg></button>
+            <button type="button" class="lang-btn" id="lang-btn">EN</button>
+        </nav>
     </header>
 
     <main>
-        <div class="about-wrapper">
-            
-            <img src="peintures/pp.jpeg" alt="Yvette Hallet" class="profile-pic">
-
-            <div class="about-intro">
-                <h2 class="portfolio-title">L'Art sans contrainte</h2>
-                <p class="lead-text">
-                    "C'est sans aucune contrainte artistique qu'Yvette Hallet crée des œuvres colorées, racontant des histoires à travers la texture et la matière."
-                </p>
+        <article class="recit">
+            <div class="recit-photo">
+                <img src="peintures/yvette-hallet.webp" alt="Portrait d’Yvette Hallet" data-en-alt="Portrait of Yvette Hallet" width="362" height="362">
             </div>
+            <div>
+                <h1 data-en="One day, she would paint">Un jour, elle peindrait</h1>
+                <p class="chapo" data-en="Yvette Hallet has drawn since childhood. Her parents would not let her study art, so she became a schoolteacher. Then a painter.">Yvette Hallet dessine depuis l’enfance. Ses parents ne la laissent pas suivre des études d’art : elle sera institutrice. Puis peintre.</p>
 
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>🎨 Matériaux & Technique</h3>
-                    <p>
-                        <strong>Son</strong> support favori depuis 5 ans est le <strong>carton de récupération</strong>. <strong>Elle</strong> apprécie sa texture, son satiné et cet effet « peau usée » qui relate déjà une histoire. <strong>Elle</strong> peint également sur toile, bois et plexiglas.
-                    </p>
-                    <p>
-                        Le carton est travaillé à l'huile, tandis que le plexiglas exige l'immédiateté de l'acrylique : le geste doit être rapide, parfois imparfait, sans rémission possible.
-                    </p>
-                </div>
-                
-                <div class="info-card">
-                    <h3>🌍 Inspiration & Thèmes</h3>
-                    <p>
-                        <strong>L'artiste</strong> aime redonner vie aux natures mortes, mais <strong>elle</strong> est aussi profondément touchée par les sujets de société, comme la question des migrants.
-                    </p>
-                    <p>
-                        À travers <strong>ses</strong> œuvres, <strong>elle</strong> exprime <strong>ses</strong> joies et <strong>ses</strong> colères. La couleur est <strong>son</strong> langage, notamment le rouge et des gris colorés <strong>qu'elle</strong> crée <strong>elle-même</strong> pour apporter de la douceur.
-                    </p>
-                </div>
+                <h2 data-en="The shock of Nicolas de Staël">Le choc Nicolas de Staël</h2>
+                <p data-en="She was born in 1948 in Forges, a village in Hainaut, Belgium. In her early teens, her grandmother gave her some reproductions of paintings by Nicolas de Staël. It was an emotional shock. That day, Yvette decided that she would one day express herself through painting.">Elle naît en 1948 à Forges, un village du Hainaut, en Belgique. Au début de son adolescence, sa grand-mère lui offre des reproductions de tableaux de Nicolas de Staël. C’est un choc émotionnel. Ce jour-là, Yvette décide qu’un jour, elle s’exprimera par la peinture.</p>
+
+                <h2 data-en="Teacher and student">Institutrice et élève</h2>
+                <p data-en="She taught in her village school for more than thirty years, and became a student again herself. She learned watercolour with Ariane Collard and oil painting with Thérèse Moniotte, then took three years of decorative arts at Saint-Luc in Mons, from 1992 to 1995. The Chimay Cultural Centre then asked her to teach its watercolour classes.">Elle enseigne plus de trente ans dans l’école de son village, et redevient elle-même élève. Elle apprend l’aquarelle avec Ariane Collard, l’huile avec Thérèse Moniotte, puis suit trois ans d’arts décoratifs à Saint-Luc, à Mons, de 1992 à 1995. Le Centre culturel de Chimay lui propose alors de donner ses cours d’aquarelle.</p>
+                <p data-en="In 2000 she joined the Academy of Fine Arts in Namur for five years of sculpture. At the same time she painted at the “Regard” studio in Beauraing, with advice from the art historian and visual artist Laure-Anne Delaey. Courses in Belgium, France, Italy, Greece and Spain completed her training.">En 2000, elle entre à l’Académie des Beaux-Arts de Namur pour cinq années de sculpture. Elle fréquente en même temps l’atelier de peinture « Regard », à Beauraing, avec les conseils de Laure-Anne Delaey, historienne de l’art et plasticienne. Des stages en Belgique, en France, en Italie, en Grèce et en Espagne complètent sa formation.</p>
+
+                <h2 data-en="Cardboard that has already lived">Du carton qui a déjà vécu</h2>
+                <p data-en="Tempera, pen, ink, wax, acrylic: Yvette tries everything. Oil remains her favourite, and she learned its demands by studying the Flemish Primitives. Morandi, Hopper and Richter have inspired her along the way.">Tempera, stylo, encre, cire, acrylique : Yvette essaie tout. L’huile reste sa technique préférée, et elle en a appris l’exigence en étudiant les primitifs flamands. Morandi, Hopper et Richter l’ont inspirée tout au long de son parcours.</p>
+                <p data-en="Her favourite support is salvaged cardboard. She loves its texture, its satin finish and its “worn skin” look, which already tells a story. Plexiglas demands the opposite: acrylic, a quick gesture, sometimes imperfect, with no second chance.">Son support favori est le carton de récupération. Elle aime sa texture, son satiné et son effet de « peau usée », qui raconte déjà une histoire. Le plexiglas demande l’inverse : de l’acrylique, un geste rapide, parfois imparfait, sans rémission possible.</p>
+
+                <h2 data-en="Joy and anger">Des joies et des colères</h2>
+                <p data-en="She brings still lifes back to life, and paints what moves her in the world: migrants, a warming planet, the Covid years. Colour is her language, especially red, and the coloured greys she mixes herself to bring softness.">Elle redonne vie aux natures mortes et peint ce qui la touche dans le monde : les migrants, la planète qui se réchauffe, les années Covid. La couleur est son langage, surtout le rouge, et des gris colorés qu’elle crée elle-même pour apporter de la douceur.</p>
+
+                <h2 data-en="Passing it on">Transmettre</h2>
+                <p data-en="Since 2021, Yvette has been the one passing on her experience, to the students of the studio at the Beauraing Cultural Centre. She exhibits in London and in Forges, the village where she was born, in the house that has become her gallery: Chev’Hallet.">Depuis 2021, c’est Yvette qui transmet son expérience, aux élèves de l’atelier du Centre culturel de Beauraing. Elle expose à Londres et à Forges, le village où elle est née, dans sa maison devenue sa galerie : Chev’Hallet.</p>
             </div>
+        </article>
 
-            <hr class="divider">
-
-            <div class="biography-section">
-                <h3>Parcours & Biographie</h3>
-                
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <span class="date">Les débuts</span>
-                        <p>Institutrice de métier, dessinatrice depuis l'enfance. Détermination à se former artistiquement malgré les obstacles.</p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="date">1992</span>
-                        <p>Cours du soir à l'IRAM (St-Luc) à Mons durant trois ans.</p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="date">2000 - 2005</span>
-                        <p>Académie des Beaux-Arts à Namur (Sculpture) et inscription à l'atelier de peintres à Beauraing.</p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="date">Depuis 2021</span>
-                        <p>Transmission de l'expérience en animant des ateliers pour les participants.</p>
-                    </div>
-                </div>
+        <section class="palmares">
+            <div>
+                <h2 data-en="Exhibitions">Expositions</h2>
+                <dl>
+                    <dt>2023 - 2026</dt><dd data-en="London, Art Fair Chelsea and Parallax Art Fair">Londres, Art Fair Chelsea et Parallax Art Fair</dd>
+                    <dt data-en="Since 2020">Depuis 2020</dt><dd data-en="Chev’Hallet Gallery, Forges, Belgium (permanent exhibition)">Galerie Chev’Hallet, Forges, Belgique (exposition permanente)</dd>
+                    <dt>2019</dt><dd data-en="Tourist Office, Abbeville, France">Maison du Tourisme, Abbeville, France</dd>
+                    <dt>2009</dt><dd data-en="Namur Theatre, “Asseoir l’espoir”">Théâtre de Namur, « Asseoir l’espoir »</dd>
+                    <dt>2007</dt><dd data-en="Château de Chimay (Gardener’s House)">Château de Chimay (Maison du Jardinier)</dd>
+                    <dt>2006</dt><dd data-en="Walloon Parliament, Namur">Parlement wallon, Namur</dd>
+                </dl>
             </div>
-
-            <div class="awards-box">
-                <h4>🏆 Reconnaissance</h4>
-                <p><strong>Prix reçus :</strong> 1987, 1998, 2003, 2011, 2013, 2018.</p>
-                <p>Stages en France, Italie, Espagne et Grèce.</p>
-                <p style="margin-top: 10px; font-style: italic;">
-                    Expose aujourd'hui dans sa Galerie privée <strong>CHEV'HALLET</strong> et à la Foire internationale d'Art Contemporain à Londres.
-                </p>
+            <div>
+                <h2 data-en="Awards">Prix</h2>
+                <dl>
+                    <dt>2018</dt><dd data-en="Gold Medal, Salon d’Automne, Hirson, France">Médaille d’or, Salon d’Automne, Hirson, France</dd>
+                    <dt>2013</dt><dd data-en="Prize, Salon d’Automne, Hirson, France">Prix au Salon d’Automne, Hirson, France</dd>
+                    <dt>2011</dt><dd data-en="City of Hirson Prize, France">Prix de la ville d’Hirson, France</dd>
+                    <dt>1998, 2003</dt><dd data-en="First Prizes, Province of Hainaut">Premiers Prix de la Province de Hainaut</dd>
+                    <dt>1987</dt><dd data-en="City of Chimay Prize">Prix de la ville de Chimay</dd>
+                </dl>
+                <p class="palmares-note" data-en="Private collections in Belgium, France, the United Kingdom and the United States.">Collections privées en Belgique, en France, en Grande-Bretagne et aux États-Unis.</p>
             </div>
-
-            <div class="signature-block">
-                — Yvette Hallet
-            </div>
-
-        </div>
+        </section>
     </main>
 
     <footer>
-        <p class="text-slate-600 text-sm font-medium">
-            &copy; 2026 Yvette Hallet. Fait avec passion en Belgique 🇧🇪
-        </p>
+        <p data-en="&copy; 2026 Yvette Hallet. Made with passion in Belgium.">&copy; 2026 Yvette Hallet. Fait avec passion en Belgique.</p>
     </footer>
+
+    <script src="i18n.js"></script>
 </body>
 </html>

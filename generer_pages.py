@@ -1,0 +1,196 @@
+"""Crée la page de chaque œuvre à partir de oeuvres.js.
+
+À lancer après chaque modification de oeuvres.js :  python3 generer_pages.py
+(il faut Pillow pour les nouvelles images de partage : pip install pillow)
+
+Produit : oeuvres/*.html, peintures/partage/*.jpg, sitemap.xml.
+Ne pas modifier ces fichiers à la main, ils sont réécrits à chaque fois.
+L'en-tête et le pied de page sont repris de portfolio.html.
+"""
+import json
+import re
+from html import escape
+from pathlib import Path
+from urllib.parse import quote
+
+RACINE = Path(__file__).parent
+SITE = "https://yvettehallet.be"
+MAIL = "yvette.hallet@gmail.com"
+
+
+def lire(nom, texte):
+    """Lit « const NOM = … ; » de oeuvres.js, en tolérant les commentaires et virgules finales."""
+    brut = re.search(rf"^const {nom} = (.*?)^[\]}}];", texte, re.S | re.M)
+    valeur = brut.group(0).split("=", 1)[1].strip().rstrip(";")
+    chaine = r'"(?:\\.|[^"\\])*"'
+    valeur = re.sub(rf"({chaine})|//[^\n]*", lambda m: m.group(1) or "", valeur)
+    valeur = re.sub(rf"({chaine})|(\w+)\s*:", lambda m: m.group(1) or f'"{m.group(2)}":', valeur)
+    valeur = re.sub(rf"({chaine})|,(\s*[\]}}])", lambda m: m.group(1) or m.group(2), valeur)
+    return json.loads(valeur)
+
+
+def demande(titre, details, url, en=False):
+    """E-mail prérempli (même texte que dans portfolio.js)."""
+    if en:
+        objet = f"Enquiry about “{titre}”"
+        corps = f"Hello Yvette,\n\nI would like to know more about this work:\n{titre} ({details})\n{url}\n\n"
+    else:
+        objet = f"Demande au sujet de « {titre} »"
+        corps = f"Bonjour Yvette,\n\nJ’aimerais en savoir plus sur cette œuvre :\n{titre} ({details})\n{url}\n\n"
+    return f"mailto:{MAIL}?subject={quote(objet)}&body={quote(corps.replace(chr(10), chr(13) + chr(10)))}"
+
+
+def image_partage(source, cible):
+    """Aperçu 1200 x 630 pour WhatsApp, Facebook… avec le tableau entier, jamais coupé."""
+    from PIL import Image
+    fond = Image.new("RGB", (1200, 630), "#f3f1ed")
+    tableau = Image.open(source).convert("RGB")
+    echelle = min(1100 / tableau.width, 570 / tableau.height)
+    tableau = tableau.resize((round(tableau.width * echelle), round(tableau.height * echelle)), Image.LANCZOS)
+    fond.paste(tableau, ((1200 - tableau.width) // 2, (630 - tableau.height) // 2))
+    fond.save(cible, quality=80, optimize=True, progressive=True)
+
+
+def page(o, series, oeuvres, entete, pied):
+    t, ten = escape(o["titre"]), escape(o["titreEn"])
+    url = f"{SITE}/oeuvres/{o['fichier']}.html"
+    annee = str(o["annee"]) if o["annee"] else ""
+    dim, dim_en = o["dimensions"] or "", o.get("dimensionsEn") or o["dimensions"] or ""
+    details = ", ".join(x for x in (o["support"], dim, annee) if x)
+    details_en = ", ".join(x for x in (o["supportEn"], dim_en, annee) if x)
+    description = f"{t}, {escape(details[0].lower() + details[1:])}. Une œuvre d’Yvette Hallet, artiste peintre belge."
+
+    serie = o["series"][0]
+    freres = [x for x in oeuvres if serie in x["series"]]
+    i = freres.index(o)
+    avant, apres = freres[i - 1], freres[(i + 1) % len(freres)]
+    autour = [freres[(i + k) % len(freres)] for k in range(1, min(4, len(freres)))]
+
+    donnees = {
+        "@context": "https://schema.org", "@type": "VisualArtwork", "name": o["titre"], "url": url,
+        "image": f"{SITE}/peintures/{o['fichier']}.webp", "artMedium": o["support"],
+        "creator": {"@type": "Person", "name": "Yvette Hallet", "url": f"{SITE}/about.html"},
+    }
+    if annee:
+        donnees["dateCreated"] = annee
+    donnees = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")
+
+    def ligne(fr, en):
+        return f'<p data-en="{escape(en)}">{escape(fr)}</p>\n                ' if fr else ""
+
+    vignettes = "\n".join(f'''                <a class="oeuvre" href="oeuvres/{x['fichier']}.html">
+                    <span class="oeuvre-image"><img src="peintures/mini/{x['fichier']}.webp" alt="" width="{x['l']}" height="{x['h']}" loading="lazy"></span>
+                    <span class="oeuvre-titre" data-en="{escape(x['titreEn'])}">{escape(x['titre'])}</span>
+                </a>''' for x in autour)
+
+    return f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
+    <title data-en="{ten} - Yvette Hallet">{t} - Yvette Hallet</title>
+    <meta name="description" content="{description}">
+    <link rel="canonical" href="{url}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yvette Hallet">
+    <meta property="og:locale" content="fr_BE">
+    <meta property="og:title" content="{t} - Yvette Hallet">
+    <meta property="og:description" content="{escape(details)}">
+    <meta property="og:url" content="{url}">
+    <meta property="og:image" content="{SITE}/peintures/partage/{o['fichier']}.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{t}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff">
+    <script src="theme.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="logo/logo_black.ico">
+    <script type="application/ld+json">{donnees}</script>
+</head>
+<body>
+    {entete}
+
+    <main>
+        <article class="fiche">
+            <div class="fiche-image">
+                <img src="peintures/{o['fichier']}.webp" alt="{t}" data-en-alt="{ten}" width="{o['l']}" height="{o['h']}" style="--ratio: {o['l'] / o['h']:.4f}; --largeur: {o['l']}px" fetchpriority="high">
+            </div>
+            <div>
+                <h1 data-en="{ten}">{t}</h1>
+                {ligne(o["support"], o["supportEn"])}{ligne(dim, dim_en)}{ligne(annee or "Date inconnue", annee or "Date unknown")}{ligne(o.get("note"), o.get("noteEn") or "")}<p class="fiche-serie"><a href="portfolio.html?serie={serie}" data-en="{escape(series[serie][1])}">{escape(series[serie][0])}</a></p>
+                <div class="actions">
+                    <a class="lien" href="{escape(demande(o['titre'], details, url))}" data-en-href="{escape(demande(o['titreEn'], details_en, url, True))}" data-en="Enquire about this work">Se renseigner sur cette œuvre</a>
+                    <button type="button" class="lien partager" data-url="{url}" data-titre="{t} - Yvette Hallet" data-en="Share">Partager</button>
+                </div>
+                <p class="fiche-mail">{MAIL}</p>
+            </div>
+        </article>
+
+        <nav class="voisines" aria-label="Œuvres de la même série" data-en-aria-label="Works in the same series">
+            <a href="oeuvres/{avant['fichier']}.html" rel="prev">&larr; <span data-en="{escape(avant['titreEn'])}">{escape(avant['titre'])}</span></a>
+            <a href="oeuvres/{apres['fichier']}.html" rel="next"><span data-en="{escape(apres['titreEn'])}">{escape(apres['titre'])}</span> &rarr;</a>
+        </nav>
+
+        <section class="meme-serie">
+            <h2 data-en="In the same series">Dans la même série</h2>
+            <div class="grille">
+{vignettes}
+            </div>
+        </section>
+    </main>
+
+    {pied}
+
+    <script src="partage.js"></script>
+    <script src="i18n.js"></script>
+</body>
+</html>
+'''
+
+
+def main():
+    texte = (RACINE / "oeuvres.js").read_text(encoding="utf-8")
+    series, oeuvres = lire("SERIES", texte), lire("OEUVRES", texte)
+    for o in oeuvres:
+        inconnues = [s for s in o["series"] if s not in series]
+        if inconnues or not (RACINE / "peintures" / f"{o['fichier']}.webp").exists():
+            raise SystemExit(f"{o['titre']} : série inconnue {inconnues} ou image {o['fichier']}.webp introuvable")
+    if len({o["fichier"] for o in oeuvres}) != len(oeuvres):
+        raise SystemExit("Deux œuvres ont le même « fichier » dans oeuvres.js")
+
+    modele = (RACINE / "portfolio.html").read_text(encoding="utf-8")
+    entete = re.search(r"<header.*?</header>", modele, re.S).group(0).replace('aria-current="page"', 'aria-current="true"')
+    pied = re.search(r"<footer.*?</footer>", modele, re.S).group(0)
+
+    dossier, partage = RACINE / "oeuvres", RACINE / "peintures" / "partage"
+    dossier.mkdir(exist_ok=True)
+    partage.mkdir(exist_ok=True)
+    noms = {o["fichier"] for o in oeuvres}
+    for ancienne in dossier.glob("*.html"):
+        if ancienne.stem not in noms:
+            ancienne.unlink()
+
+    images = {o["fichier"]: o["fichier"] for o in oeuvres} | {"accueil": "dialogue-2025", "portfolio": "argumentation-2025"}
+    for cible, source in images.items():
+        if not (partage / f"{cible}.jpg").exists():
+            image_partage(RACINE / "peintures" / f"{source}.webp", partage / f"{cible}.jpg")
+
+    for o in oeuvres:
+        (dossier / f"{o['fichier']}.html").write_text(page(o, series, oeuvres, entete, pied), encoding="utf-8")
+
+    adresses = ["", "portfolio.html", "about.html", "contact.html"] + [f"oeuvres/{o['fichier']}.html" for o in oeuvres]
+    lignes = "\n".join(f"  <url><loc>{SITE}/{a}</loc></url>" for a in adresses)
+    (RACINE / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{lignes}\n</urlset>\n', encoding="utf-8")
+    print(f"{len(oeuvres)} pages créées.")
+
+
+if __name__ == "__main__":
+    main()

@@ -3,215 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yvette Hallet - Artiste Peintre</title>
-    
+    <title data-en="Yvette Hallet - Painter">Yvette Hallet - Artiste Peintre</title>
+    <meta name="description" content="Artiste peintre belge née à Forges, Yvette Hallet peint natures silencieuses, fruits et foules, à l’huile sur bois, toile et carton de récupération.">
+    <link rel="canonical" href="https://yvettehallet.be/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Yvette Hallet">
+    <meta property="og:locale" content="fr_BE">
+    <meta property="og:title" content="Yvette Hallet, artiste peintre belge">
+    <meta property="og:description" content="Artiste peintre belge née à Forges, Yvette Hallet peint natures silencieuses, fruits et foules, à l’huile sur bois, toile et carton de récupération.">
+    <meta property="og:url" content="https://yvettehallet.be/">
+    <meta property="og:image" content="https://yvettehallet.be/peintures/partage/accueil.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff">
+    <script src="theme.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="logo/logo_black.ico">
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
-<body class="home-page"> 
-    
-    <header class="transparent-header">
-        <div class="header-container">
-            <a href="index.html" style="text-decoration: none;">
-                <div class="logo">
-                    <img src="logo/logo_black.png" alt="Logo Yvette Hallet" class="site-logo">
-                    <h1>Yvette Hallet</h1>
-                </div>
-            </a>
-            <nav class="nav-links">
-                <a href="portfolio.html">Portfolio</a>
-                <a href="about.html">À propos</a>
-                <a href="contact.html">Contact</a>
-                </nav>
-        </div>
+<body>
+    <header class="entete">
+        <a href="index.html" class="logo">
+            <img src="logo/logo_black.png" alt="">
+            <span>Yvette Hallet</span>
+        </a>
+        <nav class="menu">
+            <a href="portfolio.html">Portfolio</a>
+            <a href="about.html" data-en="About">À propos</a>
+            <a href="contact.html">Contact</a>
+            <button type="button" class="theme-btn" aria-label="Mode sombre" data-en-aria-label="Dark mode"><svg class="lune" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="soleil" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg></button>
+            <button type="button" class="lang-btn" id="lang-btn">EN</button>
+        </nav>
     </header>
 
     <main>
-        <section class="hero-section" style="background-image: url('peintures/huile-sur-toile-11-80x80x2-nature-silencieuse-dialogue-2025.jpg');">
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <h2 class="hero-subtitle">Peinture sur Carton & Plexiglas</h2>
-                <h1 class="hero-title">L'Art de la Matière et de l'Émotion</h1>
-                <p class="hero-text">Une exploration colorée des textures, des natures silencieuses et des histoires humaines.</p>
-                
-                <div class="hero-buttons">
-                    <a href="portfolio.html" class="btn-main">Voir le Portfolio</a>
-                    <a href="about.html" class="btn-outline">L'Artiste</a>
+        <section class="ouverture">
+            <div>
+                <h1>Yvette Hallet</h1>
+                <p data-en="Belgian painter. Still objects, fruit and crowds of people, in oil on wood, canvas and salvaged cardboard.">Peintre belge. Des objets immobiles, des fruits et des foules, à l’huile sur bois, sur toile et sur carton de récupération.</p>
+                <a href="portfolio.html" class="lien" data-en="See the works">Voir les œuvres</a>
+            </div>
+            <figure class="ouverture-image">
+                <img src="peintures/dialogue-2025.webp" srcset="peintures/mini/dialogue-2025.webp 640w, peintures/dialogue-2025.webp 1800w" sizes="(max-width: 900px) 90vw, 50vw" width="1800" height="1784" fetchpriority="high" alt="Dialogue, huile sur toile, 2025" data-en-alt="Dialogue, oil on canvas, 2025">
+                <figcaption class="legende" data-en="<em>Dialogue</em>, 2025, oil on canvas"><em>Dialogue</em>, 2025, huile sur toile</figcaption>
+            </figure>
+        </section>
+
+        <!-- Les largeurs (--cm) sont les vraies dimensions : les tableaux gardent leurs proportions entre eux -->
+        <section class="mur" id="mur" aria-labelledby="mur-titre">
+            <div class="mur-scene">
+                <div class="mur-rail">
+                    <div class="mur-texte">
+                        <h2 id="mur-titre" data-en="As if on the wall">Comme sur le mur</h2>
+                        <p data-en="From 40 centimetres to almost 2 metres wide: here, the paintings keep their true proportions to one another.">De 40 centimètres à presque 2 mètres de large : ici, les tableaux gardent leurs vraies proportions entre eux.</p>
+                    </div>
+                    <a class="mur-oeuvre" href="oeuvres/la-vache-huguette-2022.html" style="--cm: 185">
+                        <img src="peintures/la-vache-huguette-2022.webp" srcset="peintures/mini/la-vache-huguette-2022.webp 640w, peintures/la-vache-huguette-2022.webp 1800w" sizes="92vw" width="1800" height="1045" alt="" loading="lazy">
+                        <span><em data-en="Huguette the Cow">La vache Huguette</em> 112 × 185 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/les-oies-2017.html" style="--cm: 40">
+                        <img src="peintures/les-oies-2017.webp" srcset="peintures/mini/les-oies-2017.webp 618w, peintures/les-oies-2017.webp 1169w" sizes="20vw" width="1169" height="1210" alt="" loading="lazy">
+                        <span><em data-en="Geese">Les oies</em> 40 × 40 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/poire-ii-2025.html" style="--cm: 100">
+                        <img src="peintures/poire-ii-2025.webp" srcset="peintures/mini/poire-ii-2025.webp 640w, peintures/poire-ii-2025.webp 1800w" sizes="50vw" width="1800" height="1782" alt="" loading="lazy">
+                        <span><em data-en="Pear II">Poire II</em> 100 × 100 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/portraits-i-2025.html" style="--cm: 40">
+                        <img src="peintures/portraits-i-2025.webp" srcset="peintures/mini/portraits-i-2025.webp 216w, peintures/portraits-i-2025.webp 608w" sizes="20vw" width="608" height="1800" alt="" loading="lazy">
+                        <span><em data-en="Portraits I">Portraits I</em> 120 × 40 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/vacances-a-la-mer-2015.html" style="--cm: 190">
+                        <img src="peintures/vacances-a-la-mer-2015.webp" srcset="peintures/mini/vacances-a-la-mer-2015.webp 640w, peintures/vacances-a-la-mer-2015.webp 1800w" sizes="95vw" width="1800" height="902" alt="" loading="lazy">
+                        <span><em data-en="Seaside Holiday">Vacances à la mer</em> 110 × 190 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/quelle-planete-2022.html" style="--cm: 40">
+                        <img src="peintures/quelle-planete-2022.webp" srcset="peintures/mini/quelle-planete-2022.webp 480w, peintures/quelle-planete-2022.webp 1350w" sizes="20vw" width="1350" height="1800" alt="" loading="lazy">
+                        <span><em data-en="Which Planet?">Quelle planète ?</em> 60 × 40 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/ensemble-2013.html" style="--cm: 100">
+                        <img src="peintures/ensemble-2013.webp" srcset="peintures/mini/ensemble-2013.webp 635w, peintures/ensemble-2013.webp 1216w" sizes="50vw" width="1216" height="1226" alt="" loading="lazy">
+                        <span><em data-en="Together">Ensemble</em> 100 × 100 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/baie-de-somme-vii-2024.html" style="--cm: 105">
+                        <img src="peintures/baie-de-somme-vii-2024.webp" srcset="peintures/mini/baie-de-somme-vii-2024.webp 640w, peintures/baie-de-somme-vii-2024.webp 640w" sizes="52vw" width="640" height="333" alt="" loading="lazy">
+                        <span><em data-en="Bay of the Somme VII">Baie de Somme VII</em> 55 × 105 cm</span>
+                    </a>
+                    <a class="mur-oeuvre" href="oeuvres/pomme-2006.html" style="--cm: 120">
+                        <img src="peintures/pomme-2006.webp" srcset="peintures/mini/pomme-2006.webp 633w, peintures/pomme-2006.webp 1357w" sizes="60vw" width="1357" height="1371" alt="" loading="lazy">
+                        <span><em data-en="Apple">Pomme</em> 120 × 120 cm</span>
+                    </a>
+                    <div class="mur-texte">
+                        <a href="portfolio.html" class="lien" data-en="See all the works">Voir toutes les œuvres</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="home-intro">
-            <div class="container-narrow">
-                <h2>Bienvenue dans l'univers d'Yvette Hallet</h2>
-                <p>
-                    Artiste peintre belge, Yvette Hallet transforme les matériaux bruts en poésie visuelle. 
-                    Du carton de récupération qui "a déjà vécu" à la transparence immédiate du plexiglas, 
-                    chaque œuvre raconte une histoire singulière.
-                </p>
-                <hr class="small-divider">
-            </div>
-        </section>
-
-        <section class="home-map" style="padding: 60px 20px; background: #fafafa; text-align: center;">
-            <div style=" max-width: 1200px; width: 100%; margin: 0 auto;">
-                <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;">Rayonnement International</h2>
-                <p style="color: #666; margin-bottom: 40px; font-size: 1.1rem;">Les œuvres d'Yvette Hallet voyagent et s'exportent à travers le monde.</p>
-                
-                <div id="regions_div" style="width: 100%; height: 500px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); background: white; border: 1px solid #eee;"></div>
-            </div>
-        </section>
-
-        <section class="home-preview">
-            <div class="preview-grid">
-                
-                <a href="portfolio.html?style=huile-toile" class="preview-card">
-                    <img src="peintures/huile-sur-toile-6-80x80-nature-silencieuse-joie-silencieuse-2025.jpg" alt="Joie Silencieuse" loading="lazy">
-                    <div class="preview-overlay">
-                        <span>Huile sur Toile</span>
-                    </div>
+        <section class="bloc">
+            <h2 data-en="Series">Les séries</h2>
+            <div class="apercus">
+                <a class="apparait" href="portfolio.html?serie=natures">
+                    <img src="peintures/mini/argumentation-2025.webp" alt="" width="640" height="640" loading="lazy">
+                    <span data-en="Silent Life">Natures silencieuses</span>
                 </a>
-                
-                <a href="portfolio.html?style=plexi" class="preview-card">
-                    <img src="peintures/plexi-4-100x100-hommage-a-ai-weiwei-2014.jpg" alt="Plexi" loading="lazy">
-                    <div class="preview-overlay">
-                        <span>Plexiglas</span>
-                    </div>
+                <a class="apparait" href="portfolio.html?serie=fruits">
+                    <img src="peintures/mini/poire-ii-2025.webp" alt="" width="640" height="640" loading="lazy">
+                    <span data-en="Fruit &amp; Jams">Fruits &amp; confitures</span>
                 </a>
-                
-                <a href="portfolio.html?style=huile-carton" class="preview-card">
-                    <img src="peintures/huile-sur-carton-9-60x90-probl-des-migrants-2019.jpg" alt="Huile sur carton" loading="lazy">
-                    <div class="preview-overlay">
-                        <span>Huile sur Carton</span>
-                    </div>
+                <a class="apparait" href="portfolio.html?serie=solidarite">
+                    <img src="peintures/mini/ensemble-2013.webp" alt="" width="640" height="640" loading="lazy">
+                    <span data-en="Solidarity &amp; Migrants">Solidarité &amp; migrants</span>
                 </a>
-
+                <a class="apparait" href="portfolio.html?serie=climat">
+                    <img src="peintures/mini/rechauffement-climatique-iv-2009.webp" alt="" width="640" height="640" loading="lazy">
+                    <span data-en="Global Warming">Réchauffement climatique</span>
+                </a>
+                <a class="apparait" href="portfolio.html?serie=somme">
+                    <img src="peintures/mini/baie-de-somme-v-2023.webp" alt="" width="640" height="640" loading="lazy">
+                    <span data-en="Bay of the Somme &amp; Landscapes">Baie de Somme &amp; paysages</span>
+                </a>
+                <a class="apparait" href="portfolio.html?serie=animaux">
+                    <img src="peintures/mini/les-poules-2009.webp" alt="" width="640" height="640" loading="lazy">
+                    <span data-en="Animals">Animaux</span>
+                </a>
             </div>
         </section>
 
-        <section class="home-cv" style="padding: 60px 20px; background: #ffffff;">
-            <div style="max-width: 1200px; margin: 0 auto;">
-                <div style="text-align: center; margin-bottom: 50px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-color); margin-bottom: 15px;">Parcours & Distinctions</h2>
-                    <p style="color: #666; font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
-                        Une carrière jalonnée de reconnaissances institutionnelles et d'une présence affirmée sur la scène artistique internationale.
-                    </p>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;">
-                    <div style="background: #fafafa; padding: 40px; border-radius: 8px; border: 1px solid #eaeaea; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-                        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 25px; color: var(--text-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; display: inline-block;">🌍 Expositions Majeures</h3>
-                        <ul style="list-style: none; padding: 0; margin: 0; color: #555; line-height: 1.8;">
-                            <li style="margin-bottom: 15px;"><strong>2023 - 2026 :</strong> Présence continue à Londres (Art Fair Chelsea, Parallax Art Fair).</li>
-                            <li style="margin-bottom: 15px;"><strong>Depuis 2020 :</strong> Exposition permanente en galerie privée, Galerie CHEV’HALLET (Forges, Belgique).</li>
-                            <li style="margin-bottom: 15px;"><strong>2019 :</strong> Maison du Tourisme à Abbeville, France.</li>
-                            <li style="margin-bottom: 15px;"><strong>2009 :</strong> Théâtre de Namur ("Asseoir l'espoir").</li>
-                            <li style="margin-bottom: 15px;"><strong>2007 :</strong> Château de Chimay (Maison du Jardinier).</li>
-                            <li style="margin-bottom: 15px;"><strong>2006 :</strong> Parlement Wallon, Namur.</li>
-                        </ul>
-                    </div>
-
-                    <div style="background: #fafafa; padding: 40px; border-radius: 8px; border: 1px solid #eaeaea; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-                        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 25px; color: var(--text-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; display: inline-block;">🏆 Prix & Récompenses</h3>
-                        <ul style="list-style: none; padding: 0; margin: 0; color: #555; line-height: 1.8;">
-                            <li style="margin-bottom: 15px;"><strong>2018 :</strong> Médaille d’Or au Salon d’Automne à Hirson (France).</li>
-                            <li style="margin-bottom: 15px;"><strong>2013 :</strong> Prix au Salon d’Automne à Hirson (France).</li>
-                            <li style="margin-bottom: 15px;"><strong>2011 :</strong> Prix de la ville d’Hirson (France).</li>
-                            <li style="margin-bottom: 15px;"><strong>1998 & 2003 :</strong> Premiers Prix de la Province du Hainaut.</li>
-                            <li style="margin-bottom: 15px;"><strong>1987 :</strong> Prix de la ville de Chimay.</li>
-                            <li style="margin-top: 35px; font-style: italic; font-size: 0.95rem; padding-top: 15px; border-top: 1px dashed #ccc;">
-                                Les œuvres d'Yvette Hallet font aujourd'hui partie de nombreuses collections privées aux États-Unis, en Grande-Bretagne, France et en Belgique.
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <section class="bloc histoire-courte">
+            <h2 data-en="One day, she would paint">Un jour, elle peindrait</h2>
+            <p class="s-eclaire" data-en="Her parents would not let her study art. Yvette Hallet taught in her village school for more than thirty years, and never let go of a promise she made to herself as a teenager.">Ses parents n’ont pas voulu qu’elle étudie l’art. Yvette Hallet a été institutrice plus de trente ans dans l’école de son village, sans jamais oublier une promesse qu’elle s’était faite adolescente.</p>
+            <a href="about.html" class="lien" data-en="Read her story">Lire son histoire</a>
         </section>
 
-        <section class="home-testimonials" style="padding: 80px 20px; background: #fdfdfd; border-top: 1px solid #eee;">
-            <div style="max-width: 1000px; margin: 0 auto;">
-                <div style="text-align: center; margin-bottom: 50px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-color);">Témoignages</h2>
-                    <hr style="width: 50px; border: none; border-top: 2px solid var(--accent-color); margin: 20px auto;">
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
-                    
-                    <div class="info-card" style="padding: 40px; position: relative; font-style: italic; line-height: 1.8; color: #444;">
-                        <span style="font-size: 4rem; position: absolute; top: -10px; left: 20px; color: var(--accent-color); opacity: 0.2; font-family: serif;">&ldquo;</span>
-                        <p style="position: relative; z-index: 1;">
-                            Il pleuvait à verse lorsque j’ai quitté la Galerie d’Yvette. 
-                            L’expérience fut intense, profondément marquante, impossible à oublier… 
-                            Dominait surtout cette œuvre rouge née de la colère, et pourtant, traversée d’un incroyable élan de générosité. 
-                            Ce rouge ne pourra jamais être reproduit fidèlement en photo. Face à l’œuvre elle-même, on sent que rien autour ne porte une émotion aussi puissante.
-                        </p>
-                        <div style="margin-top: 25px; font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; color: var(--primary-color);">
-                            — ELS <span style="font-weight: 400; color: #888; margin-left: 5px;">| Visiteuse à la Galerie privée</span>
-                        </div>
-                    </div>
-
-                    <div class="info-card" style="padding: 40px; position: relative; font-style: italic; line-height: 1.8; color: #444;">
-                        <span style="font-size: 4rem; position: absolute; top: -10px; left: 20px; color: var(--accent-color); opacity: 0.2; font-family: serif;">&ldquo;</span>
-                        <p style="position: relative; z-index: 1;">
-                            Votre art est un exemple d’art vivant. Il respire, vous plonge à l’intérieur, dans un univers que vous créez. 
-                            Vos peintures émettent une lumière douce, elles donnent de la chaleur et une harmonie incroyable.
-                        </p>
-                        <div style="margin-top: 25px; font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; color: var(--primary-color);">
-                            — Lesia KOVALENKO <span style="font-weight: 400; color: #888; margin-left: 5px;">| Art Fair, Londres</span>
-                        </div>
-                    </div>
-
-                </div>
+        <section>
+            <div class="temoignages">
+                <figure class="apparait">
+                    <blockquote data-en="“It was pouring with rain when I left Yvette’s gallery. The experience was intense, deeply moving, impossible to forget… Above all there was that red work, born of anger and yet filled with an incredible surge of generosity. That red can never be faithfully reproduced in a photo. Standing before the work itself, you feel that nothing around it carries such powerful emotion.”">« Il pleuvait à verse lorsque j’ai quitté la Galerie d’Yvette. L’expérience fut intense, profondément marquante, impossible à oublier… Dominait surtout cette œuvre rouge née de la colère, et pourtant, traversée d’un incroyable élan de générosité. Ce rouge ne pourra jamais être reproduit fidèlement en photo. Face à l’œuvre elle-même, on sent que rien autour ne porte une émotion aussi puissante. »</blockquote>
+                    <figcaption data-en="Els, visitor to the private gallery">Els, visiteuse à la galerie privée</figcaption>
+                </figure>
+                <figure class="apparait">
+                    <blockquote data-en="“Your art is an example of living art. It breathes, it draws you inside, into a universe that you create. Your paintings give off a soft light, they bring warmth and an incredible harmony.”">« Votre art est un exemple d’art vivant. Il respire, vous plonge à l’intérieur, dans un univers que vous créez. Vos peintures émettent une lumière douce, elles donnent de la chaleur et une harmonie incroyable. »</blockquote>
+                    <figcaption data-en="Lesia Kovalenko, Art Fair, London">Lesia Kovalenko, Art Fair, Londres</figcaption>
+                </figure>
             </div>
         </section>
-
-
     </main>
 
     <footer>
-        <p class="text-slate-600 text-sm font-medium">
-            &copy; 2026 Yvette Hallet. Fait avec passion en Belgique 🇧🇪
-        </p>
+        <p data-en="&copy; 2026 Yvette Hallet. Made with passion in Belgium.">&copy; 2026 Yvette Hallet. Fait avec passion en Belgique.</p>
     </footer>
 
-    <script type="text/javascript">
-      // Charge l'API Google Charts
-      google.charts.load('current', {
-        'packages':['geochart'],
-      });
-      google.charts.setOnLoadCallback(drawRegionsMap);
-
-      function drawRegionsMap() {
-        // TES DONNÉES : 'Pays (en anglais)', 'Nombre de tableaux'
-        var data = google.visualization.arrayToDataTable([
-          ['Pays', 'Tableaux vendus'],
-          ['United States', 4],
-          ['United Kingdom', 5],
-          ['France', 20],
-          ['Belgium', 56]
-        ]);
-
-        var options = {
-          // Dégradé de couleurs : du bleu très clair (pour les petites ventes) au bleu nuit (pour les grosses ventes)
-          colorAxis: {colors: ['#90cdf4', '#1e3a8a']},
-          backgroundColor: '#ffffff', // Fond de la mer
-          datalessRegionColor: '#f1f5f9', // Couleur des pays sans vente (gris très clair)
-          defaultColor: '#f5f5f5',
-          tooltip: {textStyle: {color: '#333', fontName: 'Helvetica Neue'}, showColorCode: true}
-        };
-
-        var chart = new google.visualization.GeoChart(document.getElementById('regions_div'));
-        chart.draw(data, options);
-      }
-      
-      // Pour que la carte s'adapte si on redimensionne la fenêtre (Responsive)
-      window.addEventListener('resize', drawRegionsMap);
-    </script>
-
+    <script src="accueil.js"></script>
+    <script src="i18n.js"></script>
 </body>
 </html>
