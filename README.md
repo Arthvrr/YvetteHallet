@@ -29,7 +29,7 @@ Elle aime peindre des natures mortes, mais aussi aborder des thèmes sociétaux 
 - **À propos** : son histoire, ses expositions et ses prix
 - **Contact**
 
-Tout le site existe en français et en anglais (bouton EN / FR dans l'en-tête, ou lien direct avec `?lang=en`), en clair et en sombre (il suit le réglage de l'appareil, sauf si le visiteur choisit).
+Tout le site existe en français, en anglais et en espagnol (menu FR / EN / ES dans l'en-tête, ou lien direct avec `?lang=en` ou `?lang=es`), en clair et en sombre (il suit le réglage de l'appareil, sauf si le visiteur choisit).
 
 Chaque œuvre a sa propre page dans `oeuvres/`, avec un aperçu quand on partage le lien.
 
@@ -40,7 +40,8 @@ Chaque œuvre a sa propre page dans `oeuvres/`, avec un aperçu quand on partage
 - **Corriger une œuvre** (titre, date, série, dimensions) : tout est dans `oeuvres.js`. Ensuite, lancer `python3 generer_pages.py`.
 - **Ajouter une œuvre** : déposer la photo dans `originaux/`, lancer `python3 convertir_images.py`, coller la ligne affichée dans `oeuvres.js` et la compléter, puis lancer `python3 generer_pages.py`.
 - **Changer l'en-tête ou le pied de page** : le modifier dans les 4 pages principales, puis relancer `python3 generer_pages.py` (il les reprend de `portfolio.html`).
-- **Changer un texte** : le français est dans le HTML, l'anglais juste à côté dans `data-en="…"`.
+- **Titres** : une majuscule à chaque mot, dans les trois langues.
+- **Changer un texte** : le français est dans le HTML, l'anglais et l'espagnol juste à côté, dans `data-en="…"` et `data-es="…"`.
 
 Ne pas modifier à la main `oeuvres/`, `peintures/partage/` ni `sitemap.xml` : le script les réécrit.
 

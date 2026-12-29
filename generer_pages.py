@@ -29,14 +29,14 @@ def lire(nom, texte):
     return json.loads(valeur)
 
 
-def demande(titre, details, url, en=False):
+def demande(titre, details, url, langue="fr"):
     """E-mail prérempli (même texte que dans portfolio.js)."""
-    if en:
-        objet = f"Enquiry about “{titre}”"
-        corps = f"Hello Yvette,\n\nI would like to know more about this work:\n{titre} ({details})\n{url}\n\n"
-    else:
-        objet = f"Demande au sujet de « {titre} »"
-        corps = f"Bonjour Yvette,\n\nJ’aimerais en savoir plus sur cette œuvre :\n{titre} ({details})\n{url}\n\n"
+    objet, debut = {
+        "fr": (f"Demande au sujet de « {titre} »", "Bonjour Yvette,\n\nJ’aimerais en savoir plus sur cette œuvre :"),
+        "en": (f"Enquiry about “{titre}”", "Hello Yvette,\n\nI would like to know more about this work:"),
+        "es": (f"Consulta sobre «{titre}»", "Hola, Yvette:\n\nMe gustaría saber más sobre esta obra:"),
+    }[langue]
+    corps = f"{debut}\n{titre} ({details})\n{url}\n\n"
     return f"mailto:{MAIL}?subject={quote(objet)}&body={quote(corps.replace(chr(10), chr(13) + chr(10)))}"
 
 
@@ -52,12 +52,14 @@ def image_partage(source, cible):
 
 
 def page(o, series, oeuvres, entete, pied):
-    t, ten = escape(o["titre"]), escape(o["titreEn"])
+    t, ten, tes = (escape(o[c]) for c in ("titre", "titreEn", "titreEs"))
     url = f"{SITE}/oeuvres/{o['fichier']}.html"
     annee = str(o["annee"]) if o["annee"] else ""
-    dim, dim_en = o["dimensions"] or "", o.get("dimensionsEn") or o["dimensions"] or ""
+    dim = o["dimensions"] or ""
+    dim_en, dim_es = o.get("dimensionsEn") or dim, o.get("dimensionsEs") or dim
     details = ", ".join(x for x in (o["support"], dim, annee) if x)
     details_en = ", ".join(x for x in (o["supportEn"], dim_en, annee) if x)
+    details_es = ", ".join(x for x in (o["supportEs"], dim_es, annee) if x)
     description = f"{t}, {escape(details[0].lower() + details[1:])}. Une œuvre d’Yvette Hallet, artiste peintre belge."
 
     serie = o["series"][0]
@@ -75,12 +77,12 @@ def page(o, series, oeuvres, entete, pied):
         donnees["dateCreated"] = annee
     donnees = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")
 
-    def ligne(fr, en):
-        return f'<p data-en="{escape(en)}">{escape(fr)}</p>\n                ' if fr else ""
+    def ligne(fr, en, es):
+        return f'<p data-en="{escape(en)}" data-es="{escape(es)}">{escape(fr)}</p>\n                ' if fr else ""
 
     vignettes = "\n".join(f'''                <a class="oeuvre" href="oeuvres/{x['fichier']}.html">
                     <span class="oeuvre-image"><img src="peintures/mini/{x['fichier']}.webp" alt="" width="{x['l']}" height="{x['h']}" loading="lazy"></span>
-                    <span class="oeuvre-titre" data-en="{escape(x['titreEn'])}">{escape(x['titre'])}</span>
+                    <span class="oeuvre-titre" data-en="{escape(x['titreEn'])}" data-es="{escape(x['titreEs'])}">{escape(x['titre'])}</span>
                 </a>''' for x in autour)
 
     return f'''<!DOCTYPE html>
@@ -89,7 +91,7 @@ def page(o, series, oeuvres, entete, pied):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
-    <title data-en="{ten} - Yvette Hallet">{t} - Yvette Hallet</title>
+    <title data-en="{ten} - Yvette Hallet" data-es="{tes} - Yvette Hallet">{t} - Yvette Hallet</title>
     <meta name="description" content="{description}">
     <link rel="canonical" href="{url}">
     <meta property="og:type" content="article">
@@ -120,26 +122,27 @@ def page(o, series, oeuvres, entete, pied):
     <main>
         <article class="fiche">
             <div class="fiche-image">
-                <img src="peintures/{o['fichier']}.webp" alt="{t}" data-en-alt="{ten}" width="{o['l']}" height="{o['h']}" style="--ratio: {o['l'] / o['h']:.4f}; --largeur: {o['l']}px" fetchpriority="high">
+                <img src="peintures/{o['fichier']}.webp" alt="{t}" data-en-alt="{ten}" data-es-alt="{tes}" width="{o['l']}" height="{o['h']}" style="--ratio: {o['l'] / o['h']:.4f}; --largeur: {o['l']}px" fetchpriority="high">
             </div>
             <div>
-                <h1 data-en="{ten}">{t}</h1>
-                {ligne(o["support"], o["supportEn"])}{ligne(dim, dim_en)}{ligne(annee or "Date inconnue", annee or "Date unknown")}{ligne(o.get("note"), o.get("noteEn") or "")}<p class="fiche-serie"><a href="portfolio.html?serie={serie}" data-en="{escape(series[serie][1])}">{escape(series[serie][0])}</a></p>
+                <h1 data-en="{ten}" data-es="{tes}">{t}</h1>
+                {ligne(o["support"], o["supportEn"], o["supportEs"])}{ligne(dim, dim_en, dim_es)}{ligne(annee or "Date inconnue", annee or "Date unknown", annee or "Fecha desconocida")}{ligne(o.get("note"), o.get("noteEn") or "", o.get("noteEs") or "")}<p class="fiche-serie"><a href="portfolio.html?serie={serie}" data-en="{escape(series[serie][1])}" data-es="{escape(series[serie][2])}">{escape(series[serie][0])}</a></p>
                 <div class="actions">
-                    <a class="lien" href="{escape(demande(o['titre'], details, url))}" data-en-href="{escape(demande(o['titreEn'], details_en, url, True))}" data-en="Enquire about this work">Se renseigner sur cette œuvre</a>
-                    <button type="button" class="lien partager" data-url="{url}" data-titre="{t} - Yvette Hallet" data-en="Share">Partager</button>
+                    <button type="button" class="lien agrandir" data-en="View full screen" data-es="Ver en pantalla completa">Voir en plein écran</button>
+                    <a class="lien" href="{escape(demande(o['titre'], details, url))}" data-en-href="{escape(demande(o['titreEn'], details_en, url, 'en'))}" data-es-href="{escape(demande(o['titreEs'], details_es, url, 'es'))}" data-en="Enquire about this work" data-es="Consultar sobre esta obra">Se renseigner sur cette œuvre</a>
+                    <button type="button" class="lien partager" data-url="{url}" data-titre="{t} - Yvette Hallet" data-en="Share" data-es="Compartir">Partager</button>
                 </div>
                 <p class="fiche-mail">{MAIL}</p>
             </div>
         </article>
 
-        <nav class="voisines" aria-label="Œuvres de la même série" data-en-aria-label="Works in the same series">
-            <a href="oeuvres/{avant['fichier']}.html" rel="prev">&larr; <span data-en="{escape(avant['titreEn'])}">{escape(avant['titre'])}</span></a>
-            <a href="oeuvres/{apres['fichier']}.html" rel="next"><span data-en="{escape(apres['titreEn'])}">{escape(apres['titre'])}</span> &rarr;</a>
+        <nav class="voisines" aria-label="Œuvres de la même série" data-en-aria-label="Works in the same series" data-es-aria-label="Obras de la misma serie">
+            <a href="oeuvres/{avant['fichier']}.html" rel="prev">&larr; <span data-en="{escape(avant['titreEn'])}" data-es="{escape(avant['titreEs'])}">{escape(avant['titre'])}</span></a>
+            <a href="oeuvres/{apres['fichier']}.html" rel="next"><span data-en="{escape(apres['titreEn'])}" data-es="{escape(apres['titreEs'])}">{escape(apres['titre'])}</span> &rarr;</a>
         </nav>
 
         <section class="meme-serie">
-            <h2 data-en="In the same series">Dans la même série</h2>
+            <h2 data-en="In the same series" data-es="En la misma serie">Dans la même série</h2>
             <div class="grille">
 {vignettes}
             </div>
@@ -149,6 +152,7 @@ def page(o, series, oeuvres, entete, pied):
     {pied}
 
     <script src="partage.js"></script>
+    <script src="plein-ecran.js"></script>
     <script src="i18n.js"></script>
 </body>
 </html>

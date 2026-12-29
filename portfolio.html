@@ -34,47 +34,47 @@
         </a>
         <nav class="menu">
             <a href="portfolio.html" aria-current="page">Portfolio</a>
-            <a href="about.html" data-en="About">À propos</a>
-            <a href="contact.html">Contact</a>
-            <button type="button" class="theme-btn" aria-label="Mode sombre" data-en-aria-label="Dark mode"><svg class="lune" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="soleil" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg></button>
-            <button type="button" class="lang-btn" id="lang-btn">EN</button>
+            <a href="about.html" data-en="About" data-es="Sobre ella">À propos</a>
+            <a href="contact.html" data-es="Contacto">Contact</a>
+            <button type="button" class="theme-btn" aria-label="Mode sombre" data-en-aria-label="Dark mode" data-es-aria-label="Modo oscuro"><svg class="lune" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="soleil" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg></button>
+            <select class="lang-btn" id="lang-btn" aria-label="Langue" data-en-aria-label="Language" data-es-aria-label="Idioma"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option></select>
         </nav>
     </header>
 
     <main>
-        <h1 class="titre-page" data-en="Works">Les œuvres</h1>
+        <h1 class="titre-page" data-en="Works" data-es="Obras">Les œuvres</h1>
 
-        <div class="series" id="series" role="group" aria-label="Séries" data-en-aria-label="Series"></div>
+        <div class="series" id="series" role="group" aria-label="Séries" data-en-aria-label="Series" data-es-aria-label="Series"></div>
 
-        <button type="button" class="filtres-btn" id="filtres-btn" aria-expanded="false" aria-controls="filtres" data-en="Search and filter">Rechercher et filtrer</button>
+        <button type="button" class="filtres-btn" id="filtres-btn" aria-expanded="false" aria-controls="filtres" data-en="Search and filter" data-es="Buscar y filtrar">Rechercher et filtrer</button>
         <div class="filtres" id="filtres">
             <label class="filtre">
-                <span data-en="Search">Recherche</span>
-                <input type="search" id="search-input" placeholder="Titre de l’œuvre" data-en-placeholder="Title of the work" autocomplete="off">
+                <span data-en="Search" data-es="Búsqueda">Recherche</span>
+                <input type="search" id="search-input" placeholder="Titre de l’œuvre" data-en-placeholder="Title of the work" data-es-placeholder="Título de la obra" autocomplete="off">
             </label>
             <label class="filtre">
-                <span data-en="Technique">Technique</span>
+                <span data-en="Technique" data-es="Técnica">Technique</span>
                 <select id="style-select">
-                    <option value="all" data-en="All">Toutes</option>
-                    <option value="huile-bois" data-en="Oil on wood">Huile sur bois</option>
-                    <option value="huile-carton" data-en="Oil on cardboard">Huile sur carton</option>
-                    <option value="huile-toile" data-en="Oil on canvas">Huile sur toile</option>
-                    <option value="acrylique-plexi" data-en="Acrylic on Plexiglas">Acrylique sur plexiglas</option>
-                    <option value="plexi" data-en="Plexiglas (other)">Plexiglas (autres)</option>
-                    <option value="encre" data-en="Ink">Encre</option>
-                    <option value="aquarelle" data-en="Watercolour">Aquarelle</option>
-                    <option value="acrylique" data-en="Acrylic">Acrylique</option>
-                    <option value="stylo" data-en="Pen and pencil">Stylo et crayon</option>
-                    <option value="cirage" data-en="Wax and shoe polish">Cire et cirage</option>
+                    <option value="all" data-en="All" data-es="Todas">Toutes</option>
+                    <option value="huile-bois" data-en="Oil on wood" data-es="Óleo sobre madera">Huile sur bois</option>
+                    <option value="huile-carton" data-en="Oil on cardboard" data-es="Óleo sobre cartón">Huile sur carton</option>
+                    <option value="huile-toile" data-en="Oil on canvas" data-es="Óleo sobre lienzo">Huile sur toile</option>
+                    <option value="acrylique-plexi" data-en="Acrylic on Plexiglas" data-es="Acrílico sobre plexiglás">Acrylique sur plexiglas</option>
+                    <option value="plexi" data-en="Plexiglas (other)" data-es="Plexiglás (otros)">Plexiglas (autres)</option>
+                    <option value="encre" data-en="Ink" data-es="Tinta">Encre</option>
+                    <option value="aquarelle" data-en="Watercolour" data-es="Acuarela">Aquarelle</option>
+                    <option value="acrylique" data-en="Acrylic" data-es="Acrílico">Acrylique</option>
+                    <option value="stylo" data-en="Pen and pencil" data-es="Bolígrafo y lápiz">Stylo et crayon</option>
+                    <option value="cirage" data-en="Wax and shoe polish" data-es="Cera y betún">Cire et cirage</option>
                     <option value="collage">Collage</option>
-                    <option value="mixte" data-en="Mixed media">Technique mixte</option>
-                    <option value="sculpture">Sculpture</option>
+                    <option value="mixte" data-en="Mixed media" data-es="Técnica mixta">Technique mixte</option>
+                    <option value="sculpture" data-es="Escultura">Sculpture</option>
                 </select>
             </label>
             <label class="filtre">
-                <span data-en="Period">Période</span>
+                <span data-en="Period" data-es="Periodo">Période</span>
                 <select id="year-select">
-                    <option value="all" data-en="All">Toutes</option>
+                    <option value="all" data-en="All" data-es="Todos">Toutes</option>
                     <option value="2026">2026</option>
                     <option value="2025">2025</option>
                     <option value="2024">2024</option>
@@ -84,27 +84,27 @@
                     <option value="2020">2020</option>
                     <option value="2010-2019">2010 - 2019</option>
                     <option value="2000-2009">2000 - 2009</option>
-                    <option value="1900-1999" data-en="Before 2000">Avant 2000</option>
+                    <option value="1900-1999" data-en="Before 2000" data-es="Antes de 2000">Avant 2000</option>
                 </select>
             </label>
             <label class="filtre">
-                <span data-en="Format">Format</span>
+                <span data-en="Format" data-es="Formato">Format</span>
                 <select id="shape-select">
-                    <option value="all" data-en="All">Tous</option>
-                    <option value="carre" data-en="Square">Carré</option>
-                    <option value="paysage" data-en="Landscape">Horizontal</option>
-                    <option value="portrait" data-en="Portrait">Vertical</option>
+                    <option value="all" data-en="All" data-es="Todos">Tous</option>
+                    <option value="carre" data-en="Square" data-es="Cuadrado">Carré</option>
+                    <option value="paysage" data-en="Landscape" data-es="Horizontal">Horizontal</option>
+                    <option value="portrait" data-en="Portrait" data-es="Vertical">Vertical</option>
                 </select>
             </label>
-            <button type="button" class="reset-btn" id="reset-btn" data-en="Reset">Tout voir</button>
+            <button type="button" class="reset-btn" id="reset-btn" data-en="Reset" data-es="Ver todo">Tout voir</button>
         </div>
 
         <p class="compteur" id="compteur" aria-live="polite"></p>
         <div class="grille" id="grille"></div>
 
         <dialog class="visionneuse" id="visionneuse" aria-labelledby="v-titre">
-            <button type="button" class="v-fermer" id="v-fermer" aria-label="Fermer" data-en-aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
-            <button type="button" class="theme-btn v-theme" aria-label="Mode sombre" data-en-aria-label="Dark mode"><svg class="lune" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="soleil" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg></button>
+            <button type="button" class="v-fermer" id="v-fermer" aria-label="Fermer" data-en-aria-label="Close" data-es-aria-label="Cerrar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+            <button type="button" class="theme-btn v-theme" aria-label="Mode sombre" data-en-aria-label="Dark mode" data-es-aria-label="Modo oscuro"><svg class="lune" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="soleil" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg></button>
             <div class="v-contenu">
                 <div class="v-cadre"><img id="v-image" alt=""></div>
                 <div class="v-infos">
@@ -114,13 +114,14 @@
                     <p id="v-annee"></p>
                     <p id="v-note"></p>
                     <div class="actions">
-                        <a class="lien" id="v-demande" href="contact.html" data-en="Enquire about this work">Se renseigner sur cette œuvre</a>
-                        <button type="button" class="lien partager" id="v-partager" data-en="Share">Partager</button>
-                        <a class="lien" id="v-page" href="portfolio.html" data-en="Open its page">Ouvrir sa page</a>
+                        <button type="button" class="lien agrandir" data-en="View full screen" data-es="Ver en pantalla completa">Voir en plein écran</button>
+                        <a class="lien" id="v-demande" href="contact.html" data-en="Enquire about this work" data-es="Consultar sobre esta obra">Se renseigner sur cette œuvre</a>
+                        <button type="button" class="lien partager" id="v-partager" data-en="Share" data-es="Compartir">Partager</button>
+                        <a class="lien" id="v-page" href="portfolio.html" data-en="Open its page" data-es="Abrir su página">Ouvrir sa page</a>
                     </div>
                     <div class="v-nav">
-                        <button type="button" id="v-precedent" aria-label="Œuvre précédente" data-en-aria-label="Previous work"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2L5 9l7 7"/></svg></button>
-                        <button type="button" id="v-suivant" aria-label="Œuvre suivante" data-en-aria-label="Next work"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 2l7 7-7 7"/></svg></button>
+                        <button type="button" id="v-precedent" aria-label="Œuvre précédente" data-en-aria-label="Previous work" data-es-aria-label="Obra anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2L5 9l7 7"/></svg></button>
+                        <button type="button" id="v-suivant" aria-label="Œuvre suivante" data-en-aria-label="Next work" data-es-aria-label="Obra siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 2l7 7-7 7"/></svg></button>
                         <span id="v-position"></span>
                     </div>
                 </div>
@@ -129,12 +130,13 @@
     </main>
 
     <footer>
-        <p data-en="&copy; 2026 Yvette Hallet. Made with passion in Belgium.">&copy; 2026 Yvette Hallet. Fait avec passion en Belgique.</p>
+        <p data-en="&copy; 2026 Yvette Hallet. Made with passion in Belgium." data-es="&copy; 2026 Yvette Hallet. Hecho con pasión en Bélgica.">&copy; 2026 Yvette Hallet. Fait avec passion en Belgique.</p>
     </footer>
 
     <script src="oeuvres.js"></script>
     <script src="portfolio.js"></script>
     <script src="partage.js"></script>
+    <script src="plein-ecran.js"></script>
     <script src="i18n.js"></script>
 </body>
 </html>

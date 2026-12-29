@@ -2,7 +2,8 @@
 
 const TEXTES = {
     fr: { toutes: 'Toutes', une: 'œuvre', plusieurs: 'œuvres', sansDate: 'Date inconnue', aucune: 'Aucune œuvre ne correspond à cette recherche.' },
-    en: { toutes: 'All', une: 'work', plusieurs: 'works', sansDate: 'Date unknown', aucune: 'No work matches this search.' }
+    en: { toutes: 'All', une: 'work', plusieurs: 'works', sansDate: 'Date unknown', aucune: 'No work matches this search.' },
+    es: { toutes: 'Todas', une: 'obra', plusieurs: 'obras', sansDate: 'Fecha desconocida', aucune: 'Ninguna obra coincide con esta búsqueda.' }
 };
 
 const $ = id => document.getElementById(id);
@@ -12,8 +13,9 @@ let serie = 'all';
 let visibles = [];
 let position = 0;
 
-// Renvoie la version anglaise d'un champ si elle existe, sinon la française
-const champ = (o, nom) => (langueActuelle() === 'en' && o[nom + 'En']) || o[nom];
+// Renvoie un champ dans la langue choisie s'il est traduit, sinon en français
+const SUFFIXES = { fr: '', en: 'En', es: 'Es' };
+const champ = (o, nom) => o[nom + SUFFIXES[langueActuelle()]] || o[nom];
 const format = o => {
     const ratio = o.l / o.h;
     return ratio > 1.08 ? 'paysage' : ratio < 0.92 ? 'portrait' : 'carre';
@@ -35,7 +37,7 @@ function dansPeriode(o, periode) {
 }
 
 function afficherSeries() {
-    const rang = langueActuelle() === 'en' ? 1 : 0;
+    const rang = ['fr', 'en', 'es'].indexOf(langueActuelle());
     const boutons = [['all', TEXTES[langueActuelle()].toutes], ...Object.entries(SERIES).map(([id, noms]) => [id, noms[rang]])];
     $('series').replaceChildren(...boutons.map(([id, nom]) => {
         const b = creer('button', 'serie-btn', nom);
@@ -62,7 +64,7 @@ function afficherGrille() {
         (technique === 'all' || o.technique === technique) &&
         (forme === 'all' || format(o) === forme) &&
         dansPeriode(o, periode) &&
-        sansAccents(o.titre + ' ' + o.titreEn).includes(recherche)
+        sansAccents([o.titre, o.titreEn, o.titreEs].join(' ')).includes(recherche)
     );
 
     grille.replaceChildren(...visibles.map((o, i) => {
@@ -103,9 +105,13 @@ function afficherGrille() {
 // E-mail prérempli (même texte que dans generer_pages.py)
 function lienDemande(o, page) {
     const details = [champ(o, 'support'), champ(o, 'dimensions'), o.annee].filter(Boolean).join(', ');
-    const [objet, corps] = langueActuelle() === 'en'
-        ? [`Enquiry about “${o.titreEn}”`, `Hello Yvette,\n\nI would like to know more about this work:\n${o.titreEn} (${details})\n${page}\n\n`]
-        : [`Demande au sujet de « ${o.titre} »`, `Bonjour Yvette,\n\nJ’aimerais en savoir plus sur cette œuvre :\n${o.titre} (${details})\n${page}\n\n`];
+    const titre = champ(o, 'titre');
+    const [objet, debut] = {
+        fr: [`Demande au sujet de « ${titre} »`, 'Bonjour Yvette,\n\nJ’aimerais en savoir plus sur cette œuvre :'],
+        en: [`Enquiry about “${titre}”`, 'Hello Yvette,\n\nI would like to know more about this work:'],
+        es: [`Consulta sobre «${titre}»`, 'Hola, Yvette:\n\nMe gustaría saber más sobre esta obra:']
+    }[langueActuelle()];
+    const corps = `${debut}\n${titre} (${details})\n${page}\n\n`;
     return `mailto:yvette.hallet@gmail.com?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
 }
 
@@ -121,6 +127,7 @@ function montrer(i) {
     img.style.setProperty('--largeur', o.l + 'px');
     img.alt = champ(o, 'titre');
     img.src = `peintures/mini/${o.fichier}.webp`;
+    img.dataset.grande = `peintures/${o.fichier}.webp`; // pour plein-ecran.js
     const grande = new Image();
     grande.onload = () => { if (visibles[position] === o) img.src = grande.src; };
     grande.src = `peintures/${o.fichier}.webp`;

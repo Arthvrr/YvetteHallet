@@ -31,5 +31,5 @@ for photo in sorted(SOURCE.iterdir()):
     grande.save(GRAND / f"{photo.stem}.webp", quality=84, method=6)
     mini.thumbnail((640, 640))
     mini.save(MINI / f"{photo.stem}.webp", quality=78, method=6)
-    print(f'  {{ fichier: "{photo.stem}", titre: "", titreEn: "", annee: null, series: [""], technique: "", '
-          f'support: "", supportEn: "", dimensions: null, l: {grande.width}, h: {grande.height} }},')
+    print(f'  {{ fichier: "{photo.stem}", titre: "", titreEn: "", titreEs: "", annee: null, series: [""], technique: "", '
+          f'support: "", supportEn: "", supportEs: "", dimensions: null, l: {grande.width}, h: {grande.height} }},')
