@@ -31,7 +31,7 @@ Elle aime peindre des natures mortes, mais aussi aborder des thèmes sociétaux 
 
 Tout le site existe en français, en anglais et en espagnol (menu FR / EN / ES dans l'en-tête, ou lien direct avec `?lang=en` ou `?lang=es`), en clair et en sombre (il suit le réglage de l'appareil, sauf si le visiteur choisit).
 
-Chaque œuvre a sa propre page dans `oeuvres/`, avec un aperçu quand on partage le lien.
+Chaque œuvre a sa propre page dans `oeuvres/`, avec un aperçu quand on partage le lien et des œuvres similaires (même série, même sujet, couleurs proches, même technique, même époque).
 
 ---
 
@@ -43,7 +43,7 @@ Chaque œuvre a sa propre page dans `oeuvres/`, avec un aperçu quand on partage
 - **Titres** : une majuscule à chaque mot, dans les trois langues.
 - **Changer un texte** : le français est dans le HTML, l'anglais et l'espagnol juste à côté, dans `data-en="…"` et `data-es="…"`.
 
-Ne pas modifier à la main `oeuvres/`, `peintures/partage/` ni `sitemap.xml` : le script les réécrit.
+Ne pas modifier à la main `oeuvres/`, `peintures/partage/`, `similaires.js` ni `sitemap.xml` : le script les réécrit.
 
 `originaux/` contient les photos en haute définition. Le dossier reste en local et n'est pas publié. `originaux/correspondance.csv` relie les anciens noms de fichiers aux nouveaux.
 

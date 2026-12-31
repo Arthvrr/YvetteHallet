@@ -1,9 +1,9 @@
 """Crée la page de chaque œuvre à partir de oeuvres.js.
 
 À lancer après chaque modification de oeuvres.js :  python3 generer_pages.py
-(il faut Pillow pour les nouvelles images de partage : pip install pillow)
+(il faut Pillow, pour comparer les couleurs et créer les images de partage : pip install pillow)
 
-Produit : oeuvres/*.html, peintures/partage/*.jpg, sitemap.xml.
+Produit : oeuvres/*.html, similaires.js, peintures/partage/*.jpg, sitemap.xml.
 Ne pas modifier ces fichiers à la main, ils sont réécrits à chaque fois.
 L'en-tête et le pied de page sont repris de portfolio.html.
 """
@@ -51,7 +51,39 @@ def image_partage(source, cible):
     fond.save(cible, quality=80, optimize=True, progressive=True)
 
 
-def page(o, series, oeuvres, entete, pied):
+def couleurs(fichier):
+    """Part de chaque couleur dans le tableau (espace Lab, proche de ce que l'œil perçoit)."""
+    from PIL import Image
+    image = Image.open(RACINE / "peintures" / "mini" / f"{fichier}.webp").convert("RGB").resize((40, 40))
+    lab = image.convert("LAB")
+    parts = {}
+    for l, a, b in zip(*(canal.tobytes() for canal in lab.split())):
+        a, b = (a + 128) % 256, (b + 128) % 256  # Pillow range a et b en signé
+        case = (l // 52, a // 14, b // 14)
+        parts[case] = parts.get(case, 0) + 1 / 1600
+    return parts
+
+
+def similaires(oeuvres, nombre=4):
+    """Pour chaque œuvre, les plus proches : même série et même sujet d'abord, puis couleurs, technique et époque."""
+    palettes = {o["fichier"]: couleurs(o["fichier"]) for o in oeuvres}
+    # « Poires XII » et « Poire I » ont le même sujet : poire
+    sujet = {o["fichier"]: re.sub(r" [IVX]+$", "", o["titre"]).lower().rstrip("s") for o in oeuvres}
+
+    def proximite(o, x):
+        p, q = palettes[o["fichier"]], palettes[x["fichier"]]
+        note = 3 * sum(min(v, q.get(case, 0)) for case, v in p.items())
+        note += 1.5 * bool(set(o["series"]) & set(x["series"]))
+        note += 0.8 * (sujet[o["fichier"]] == sujet[x["fichier"]])
+        note += 0.4 * (o["technique"] == x["technique"])
+        if o["annee"] and x["annee"]:
+            note += 0.4 * max(0, 1 - abs(o["annee"] - x["annee"]) / 10)
+        return note
+
+    return {o["fichier"]: sorted((x for x in oeuvres if x is not o), key=lambda x: -proximite(o, x))[:nombre] for o in oeuvres}
+
+
+def page(o, series, oeuvres, proches, entete, pied):
     t, ten, tes = (escape(o[c]) for c in ("titre", "titreEn", "titreEs"))
     url = f"{SITE}/oeuvres/{o['fichier']}.html"
     annee = str(o["annee"]) if o["annee"] else ""
@@ -66,7 +98,6 @@ def page(o, series, oeuvres, entete, pied):
     freres = [x for x in oeuvres if serie in x["series"]]
     i = freres.index(o)
     avant, apres = freres[i - 1], freres[(i + 1) % len(freres)]
-    autour = [freres[(i + k) % len(freres)] for k in range(1, min(4, len(freres)))]
 
     donnees = {
         "@context": "https://schema.org", "@type": "VisualArtwork", "name": o["titre"], "url": url,
@@ -83,7 +114,7 @@ def page(o, series, oeuvres, entete, pied):
     vignettes = "\n".join(f'''                <a class="oeuvre" href="oeuvres/{x['fichier']}.html">
                     <span class="oeuvre-image"><img src="peintures/mini/{x['fichier']}.webp" alt="" width="{x['l']}" height="{x['h']}" loading="lazy"></span>
                     <span class="oeuvre-titre" data-en="{escape(x['titreEn'])}" data-es="{escape(x['titreEs'])}">{escape(x['titre'])}</span>
-                </a>''' for x in autour)
+                </a>''' for x in proches)
 
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -141,8 +172,8 @@ def page(o, series, oeuvres, entete, pied):
             <a href="oeuvres/{apres['fichier']}.html" rel="next"><span data-en="{escape(apres['titreEn'])}" data-es="{escape(apres['titreEs'])}">{escape(apres['titre'])}</span> &rarr;</a>
         </nav>
 
-        <section class="meme-serie">
-            <h2 data-en="In the same series" data-es="En la misma serie">Dans la même série</h2>
+        <section class="similaires">
+            <h2 data-en="Similar works" data-es="Obras similares">Œuvres similaires</h2>
             <div class="grille">
 {vignettes}
             </div>
@@ -186,8 +217,13 @@ def main():
         if not (partage / f"{cible}.jpg").exists():
             image_partage(RACINE / "peintures" / f"{source}.webp", partage / f"{cible}.jpg")
 
+    proches = similaires(oeuvres)
+    (RACINE / "similaires.js").write_text(
+        "// Créé par generer_pages.py, ne pas modifier : les œuvres proches de chaque œuvre\nconst SIMILAIRES = "
+        + json.dumps({f: [x["fichier"] for x in liste] for f, liste in proches.items()}, indent=0) + ";\n", encoding="utf-8")
+
     for o in oeuvres:
-        (dossier / f"{o['fichier']}.html").write_text(page(o, series, oeuvres, entete, pied), encoding="utf-8")
+        (dossier / f"{o['fichier']}.html").write_text(page(o, series, oeuvres, proches[o["fichier"]], entete, pied), encoding="utf-8")
 
     adresses = ["", "portfolio.html", "about.html", "contact.html"] + [f"oeuvres/{o['fichier']}.html" for o in oeuvres]
     lignes = "\n".join(f"  <url><loc>{SITE}/{a}</loc></url>" for a in adresses)

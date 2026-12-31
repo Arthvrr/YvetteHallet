@@ -115,6 +115,22 @@ function lienDemande(o, page) {
     return `mailto:yvette.hallet@gmail.com?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
 }
 
+// Œuvre proposée sous le tableau : elle s'ouvre sur sa page
+function vignette(o) {
+    const lien = creer('a', 'oeuvre');
+    lien.href = `oeuvres/${o.fichier}.html`;
+    const cadre = creer('span', 'oeuvre-image');
+    const img = creer('img');
+    img.loading = 'lazy';
+    img.alt = '';
+    img.width = o.l;
+    img.height = o.h;
+    img.src = `peintures/mini/${o.fichier}.webp`;
+    cadre.append(img);
+    lien.append(cadre, creer('span', 'oeuvre-titre', champ(o, 'titre')));
+    return lien;
+}
+
 function montrer(i) {
     position = (i + visibles.length) % visibles.length;
     const o = visibles[position];
@@ -143,6 +159,8 @@ function montrer(i) {
     $('v-partager').dataset.url = page;
     $('v-partager').dataset.titre = `${champ(o, 'titre')} - Yvette Hallet`;
     $('v-position').textContent = `${position + 1} / ${visibles.length}`;
+    $('v-similaires').replaceChildren(...(SIMILAIRES[o.fichier] || []).map(fichier => vignette(OEUVRES.find(x => x.fichier === fichier))));
+    visionneuse.scrollTop = 0;
 }
 
 $('v-precedent').addEventListener('click', () => montrer(position - 1));

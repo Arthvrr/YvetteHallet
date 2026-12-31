@@ -188,7 +188,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 0 var(--marge) 96px; }
 /* --- VISIONNEUSE --- */
 .visionneuse { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--fond); color: var(--encre); overflow-y: auto; }
 .visionneuse::backdrop { background: var(--fond); }
-.v-contenu { min-height: 100%; display: grid; grid-template-columns: 1fr 300px; gap: clamp(24px, 4vw, 64px); align-items: center; padding: 64px var(--marge); }
+.v-contenu { min-height: calc(100% - 90px); /* laisse deviner les œuvres similaires */ display: grid; grid-template-columns: 1fr 300px; gap: clamp(24px, 4vw, 64px); align-items: center; padding: 64px var(--marge); }
 .v-cadre { display: flex; justify-content: center; min-width: 0; }
 .v-cadre img { width: min(100%, var(--largeur), calc(84vh * var(--ratio))); height: auto; }
 .v-infos h2 { margin-bottom: 16px; overflow-wrap: break-word; }
@@ -238,7 +238,10 @@ button.lien { background: none; border-width: 0 0 1px; }
 .voisines a { text-decoration: none; padding: 8px 0; }
 .voisines a:hover { color: var(--accent); }
 .voisines a:last-child { text-align: right; }
-.meme-serie h2 { margin-bottom: 32px; }
+.similaires h2 { margin-bottom: 32px; }
+.similaires .grille { grid-template-columns: repeat(4, 1fr); gap: 40px 32px; }
+.similaires .oeuvre-image { height: 240px; }
+.visionneuse .similaires { padding: 0 var(--marge) 64px; }
 
 /* --- À PROPOS --- */
 .recit { display: grid; grid-template-columns: 280px minmax(0, 40em); gap: clamp(32px, 6vw, 96px); padding: 24px 0 96px; }
@@ -286,6 +289,8 @@ footer p { border-top: 1px solid var(--trait); padding-top: 24px; }
     .v-cadre img { width: min(100%, var(--largeur), calc(60vh * var(--ratio))); }
     .v-cadre { justify-content: flex-start; }
     .v-nav { margin-top: 24px; }
+    .similaires .grille { grid-template-columns: 1fr 1fr; gap: 36px 16px; }
+    .similaires .oeuvre-image { height: 180px; }
 }
 
 @media (max-width: 640px) {
