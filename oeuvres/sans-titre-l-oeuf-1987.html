@@ -50,7 +50,7 @@
                 <img src="peintures/sans-titre-l-oeuf-1987.webp" alt="Indifférence" data-en-alt="Indifference" data-es-alt="Indiferencia" width="1290" height="1800" style="--ratio: 0.7167; --largeur: 1290px" fetchpriority="high">
             </div>
             <div>
-                <h1 data-en="Indifference" data-es="Indiferencia">Indifférence</h1>
+                <div class="titre-coeur"><h1 data-en="Indifference" data-es="Indiferencia">Indifférence</h1><button type="button" class="coeur" data-oeuvre="sans-titre-l-oeuf-1987"></button></div>
                 <p data-en="Watercolour" data-es="Acuarela">Aquarelle</p>
                 <p data-en="1987" data-es="1987">1987</p>
                 <p data-en="City of Chimay Prize, 1987" data-es="Premio de la ciudad de Chimay, 1987">Prix de la ville de Chimay, 1987</p>
@@ -59,6 +59,7 @@
                     <button type="button" class="lien agrandir" data-en="View full screen" data-es="Ver en pantalla completa">Voir en plein écran</button>
                     <a class="lien" href="mailto:yvette.hallet@gmail.com?subject=Demande%20au%20sujet%20de%20%C2%AB%20Indiff%C3%A9rence%20%C2%BB&amp;body=Bonjour%20Yvette%2C%0D%0A%0D%0AJ%E2%80%99aimerais%20en%20savoir%20plus%20sur%20cette%20%C5%93uvre%20%3A%0D%0AIndiff%C3%A9rence%20%28Aquarelle%2C%201987%29%0D%0Ahttps%3A//yvettehallet.be/oeuvres/sans-titre-l-oeuf-1987.html%0D%0A%0D%0A" data-en-href="mailto:yvette.hallet@gmail.com?subject=Enquiry%20about%20%E2%80%9CIndifference%E2%80%9D&amp;body=Hello%20Yvette%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20this%20work%3A%0D%0AIndifference%20%28Watercolour%2C%201987%29%0D%0Ahttps%3A//yvettehallet.be/oeuvres/sans-titre-l-oeuf-1987.html%0D%0A%0D%0A" data-es-href="mailto:yvette.hallet@gmail.com?subject=Consulta%20sobre%20%C2%ABIndiferencia%C2%BB&amp;body=Hola%2C%20Yvette%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20esta%20obra%3A%0D%0AIndiferencia%20%28Acuarela%2C%201987%29%0D%0Ahttps%3A//yvettehallet.be/oeuvres/sans-titre-l-oeuf-1987.html%0D%0A%0D%0A" data-en="Enquire about this work" data-es="Consultar sobre esta obra">Se renseigner sur cette œuvre</a>
                     <button type="button" class="lien partager" data-url="https://yvettehallet.be/oeuvres/sans-titre-l-oeuf-1987.html" data-titre="Indifférence - Yvette Hallet" data-en="Share" data-es="Compartir">Partager</button>
+                    <a class="lien voir-coeurs" href="portfolio.html?serie=coeurs" hidden></a>
                 </div>
                 <p class="fiche-mail">yvette.hallet@gmail.com</p>
             </div>
@@ -72,6 +73,10 @@
         <section class="similaires">
             <h2 data-en="Similar works" data-es="Obras similares">Œuvres similaires</h2>
             <div class="grille">
+                <a class="oeuvre" href="oeuvres/sans-titre-geraniums-1987.html">
+                    <span class="oeuvre-image"><img src="peintures/mini/sans-titre-geraniums-1987.webp" alt="" width="1230" height="1717" loading="lazy"></span>
+                    <span class="oeuvre-titre" data-en="The Baker Came By" data-es="Ha Pasado El Panadero">Le Boulanger Est Passé</span>
+                </a>
                 <a class="oeuvre" href="oeuvres/sans-titre-coquille-et-cocottes-1987.html">
                     <span class="oeuvre-image"><img src="peintures/mini/sans-titre-coquille-et-cocottes-1987.webp" alt="" width="1800" height="1305" loading="lazy"></span>
                     <span class="oeuvre-titre" data-en="Paper Bird I" data-es="Pajarita I">Cocotte I</span>
@@ -84,10 +89,6 @@
                     <span class="oeuvre-image"><img src="peintures/mini/sans-titre-l-oreiller-1988.webp" alt="" width="1309" height="1800" loading="lazy"></span>
                     <span class="oeuvre-titre" data-en="Eiderdown" data-es="Edredón">Édredon</span>
                 </a>
-                <a class="oeuvre" href="oeuvres/sans-titre-coquille-et-cocotte-1988.html">
-                    <span class="oeuvre-image"><img src="peintures/mini/sans-titre-coquille-et-cocotte-1988.webp" alt="" width="1800" height="1135" loading="lazy"></span>
-                    <span class="oeuvre-titre" data-en="Paper Bird II" data-es="Pajarita II">Cocotte II</span>
-                </a>
             </div>
         </section>
     </main>
@@ -96,6 +97,8 @@
         <p data-en="&copy; 2026 Yvette Hallet. Made with passion in Belgium." data-es="&copy; 2026 Yvette Hallet. Hecho con pasión en Bélgica.">&copy; 2026 Yvette Hallet. Fait avec passion en Belgique.</p>
     </footer>
 
+    <script src="coeurs.js"></script>
+    <script src="chez-vous.js"></script>
     <script src="partage.js"></script>
     <script src="plein-ecran.js"></script>
     <script src="i18n.js"></script>

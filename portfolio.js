@@ -1,15 +1,17 @@
 // Affiche, filtre et agrandit les œuvres décrites dans oeuvres.js
 
 const TEXTES = {
-    fr: { toutes: 'Toutes', une: 'œuvre', plusieurs: 'œuvres', sansDate: 'Date inconnue', aucune: 'Aucune œuvre ne correspond à cette recherche.' },
-    en: { toutes: 'All', une: 'work', plusieurs: 'works', sansDate: 'Date unknown', aucune: 'No work matches this search.' },
-    es: { toutes: 'Todas', une: 'obra', plusieurs: 'obras', sansDate: 'Fecha desconocida', aucune: 'Ninguna obra coincide con esta búsqueda.' }
+    fr: { toutes: 'Toutes', une: 'œuvre', plusieurs: 'œuvres', sansDate: 'Date inconnue', aucune: 'Aucune œuvre ne correspond à cette recherche.', coeurs: 'Mes coups de cœur', vide: 'Touchez le cœur à côté d’un tableau pour le retrouver ici.', recue: 'Une sélection partagée avec vous' },
+    en: { toutes: 'All', une: 'work', plusieurs: 'works', sansDate: 'Date unknown', aucune: 'No work matches this search.', coeurs: 'My favourites', vide: 'Tap the heart next to a painting to find it here.', recue: 'A selection shared with you' },
+    es: { toutes: 'Todas', une: 'obra', plusieurs: 'obras', sansDate: 'Fecha desconocida', aucune: 'Ninguna obra coincide con esta búsqueda.', coeurs: 'Mis favoritos', vide: 'Toque el corazón junto a un cuadro para encontrarlo aquí.', recue: 'Una selección compartida con usted' }
 };
 
 const $ = id => document.getElementById(id);
 const grille = $('grille');
 const visionneuse = $('visionneuse');
-let serie = 'all';
+let serie = 'all'; // une série de oeuvres.js, 'all', 'coeurs' ou 'recue' (sélection reçue par un lien)
+let couleur = null;
+let recue = [];
 let visibles = [];
 let position = 0;
 
@@ -39,6 +41,9 @@ function dansPeriode(o, periode) {
 function afficherSeries() {
     const rang = ['fr', 'en', 'es'].indexOf(langueActuelle());
     const boutons = [['all', TEXTES[langueActuelle()].toutes], ...Object.entries(SERIES).map(([id, noms]) => [id, noms[rang]])];
+    const t = TEXTES[langueActuelle()];
+    boutons.splice(1, 0, ['coeurs', `♥\uFE0E ${t.coeurs} (${Coeurs.liste().length})`]);
+    if (recue.length) boutons.splice(1, 0, ['recue', t.recue]);
     $('series').replaceChildren(...boutons.map(([id, nom]) => {
         const b = creer('button', 'serie-btn', nom);
         b.type = 'button';
@@ -52,6 +57,31 @@ function afficherSeries() {
     }));
 }
 
+function dansSerie(o) {
+    if (serie === 'all') return true;
+    if (serie === 'coeurs') return Coeurs.liste().includes(o.fichier);
+    if (serie === 'recue') return recue.includes(o.fichier);
+    return o.series.includes(serie);
+}
+
+// Barre au-dessus de mes coups de cœur : les envoyer à Yvette ou les partager
+function afficherSelection() {
+    const choix = OEUVRES.filter(o => Coeurs.liste().includes(o.fichier));
+    const miens = serie === 'coeurs' && choix.length > 0;
+    $('selection').hidden = !miens;
+    if (!miens) return;
+    const lien = `https://yvettehallet.be/portfolio.html?oeuvres=${choix.map(o => o.fichier).join(',')}`;
+    const [objet, debut] = {
+        fr: ['Mes coups de cœur', 'Bonjour Yvette,\n\nVoici les œuvres que j’ai préférées :'],
+        en: ['My favourite works', 'Hello Yvette,\n\nHere are the works I liked best:'],
+        es: ['Mis obras favoritas', 'Hola, Yvette:\n\nEstas son las obras que más me han gustado:']
+    }[langueActuelle()];
+    const corps = `${debut}\n${choix.map(o => `- ${champ(o, 'titre')}`).join('\n')}\n\n${lien}\n\n`;
+    $('selection-mail').href = mail(objet, corps);
+    $('selection-partager').dataset.url = lien;
+    $('selection-partager').dataset.titre = `${TEXTES[langueActuelle()].coeurs} - Yvette Hallet`;
+}
+
 function afficherGrille() {
     const t = TEXTES[langueActuelle()];
     const technique = $('style-select').value;
@@ -60,12 +90,16 @@ function afficherGrille() {
     const recherche = sansAccents($('search-input').value.trim());
 
     visibles = OEUVRES.filter(o =>
-        (serie === 'all' || o.series.includes(serie)) &&
+        dansSerie(o) &&
+        (!couleur || COULEURS[o.fichier].includes(couleur)) &&
         (technique === 'all' || o.technique === technique) &&
         (forme === 'all' || format(o) === forme) &&
         dansPeriode(o, periode) &&
         sansAccents([o.titre, o.titreEn, o.titreEs].join(' ')).includes(recherche)
     );
+
+    // Les tableaux où la couleur domine le plus d'abord
+    if (couleur) visibles.sort((a, b) => COULEURS[a.fichier].indexOf(couleur) - COULEURS[b.fichier].indexOf(couleur));
 
     grille.replaceChildren(...visibles.map((o, i) => {
         const carte = creer('a', 'oeuvre');
@@ -88,19 +122,30 @@ function afficherGrille() {
             montrer(i);
             visionneuse.showModal();
         });
-        return carte;
+        const coeur = creer('button', 'coeur');
+        coeur.type = 'button';
+        coeur.dataset.oeuvre = o.fichier;
+        const bloc = creer('div', 'carte');
+        bloc.append(carte, coeur);
+        return bloc;
     }));
+    Coeurs.actualiser();
+    afficherSelection();
 
     $('compteur').textContent = visibles.length
         ? `${visibles.length} ${visibles.length > 1 ? t.plusieurs : t.une}`
-        : t.aucune;
+        : serie === 'coeurs' && !Coeurs.liste().length ? t.vide : t.aucune;
 
     // L'adresse garde la série, pour pouvoir partager un lien vers elle
     const url = new URL(location);
-    if (serie === 'all') url.searchParams.delete('serie'); else url.searchParams.set('serie', serie);
-    url.searchParams.delete('style');
+    if (serie !== 'recue') url.searchParams.delete('oeuvres');
+    if (serie === 'all' || serie === 'recue') url.searchParams.delete('serie'); else url.searchParams.set('serie', serie);
+    ['style', 'visite', 'surprise'].forEach(p => url.searchParams.delete(p));
     try { history.replaceState(null, '', url); } catch (e) { /* page ouverte en local */ }
 }
+
+const mail = (objet, corps) =>
+    `mailto:yvette.hallet@gmail.com?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
 
 // E-mail prérempli (même texte que dans generer_pages.py)
 function lienDemande(o, page) {
@@ -112,7 +157,7 @@ function lienDemande(o, page) {
         es: [`Consulta sobre «${titre}»`, 'Hola, Yvette:\n\nMe gustaría saber más sobre esta obra:']
     }[langueActuelle()];
     const corps = `${debut}\n${titre} (${details})\n${page}\n\n`;
-    return `mailto:yvette.hallet@gmail.com?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
+    return mail(objet, corps);
 }
 
 // Œuvre proposée sous le tableau : elle s'ouvre sur sa page
@@ -149,6 +194,8 @@ function montrer(i) {
     grande.src = `peintures/${o.fichier}.webp`;
 
     $('v-titre').textContent = champ(o, 'titre');
+    $('v-coeur').dataset.oeuvre = o.fichier;
+    preparerChezVous($('v-chez-vous'), o);
     $('v-support').textContent = champ(o, 'support');
     $('v-dimensions').textContent = champ(o, 'dimensions') || '';
     $('v-annee').textContent = o.annee || TEXTES[langueActuelle()].sansDate;
@@ -160,6 +207,7 @@ function montrer(i) {
     $('v-partager').dataset.titre = `${champ(o, 'titre')} - Yvette Hallet`;
     $('v-position').textContent = `${position + 1} / ${visibles.length}`;
     $('v-similaires').replaceChildren(...(SIMILAIRES[o.fichier] || []).map(fichier => vignette(OEUVRES.find(x => x.fichier === fichier))));
+    Coeurs.actualiser();
     visionneuse.scrollTop = 0;
 }
 
@@ -172,6 +220,35 @@ visionneuse.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') montrer(position - 1);
 });
 
+// Un cœur ajouté ou retiré : le compte change tout de suite, la grille à la fermeture du tableau
+let aRefaire = false;
+document.addEventListener('coeurs', () => {
+    afficherSeries();
+    if (serie !== 'coeurs') return;
+    if (visionneuse.open) aRefaire = true; else afficherGrille();
+});
+visionneuse.addEventListener('close', () => {
+    if (aRefaire) afficherGrille();
+    aRefaire = false;
+});
+
+function choisirCouleur(c) {
+    couleur = c;
+    document.querySelectorAll('[data-couleur]').forEach(b => b.setAttribute('aria-pressed', b.dataset.couleur === couleur));
+}
+document.querySelectorAll('[data-couleur]').forEach(b => b.addEventListener('click', () => {
+    choisirCouleur(b.dataset.couleur === couleur ? null : b.dataset.couleur);
+    afficherGrille();
+}));
+
+function surprendre() {
+    if (!visibles.length) return;
+    montrer(Math.floor(Math.random() * visibles.length));
+    visionneuse.showModal();
+}
+$('surprise').addEventListener('click', surprendre);
+$('visite-btn').addEventListener('click', () => Visite.lancer(visibles));
+
 $('filtres-btn').addEventListener('click', () => {
     const ouvert = $('filtres').classList.toggle('ouvert');
     $('filtres-btn').setAttribute('aria-expanded', ouvert);
@@ -180,6 +257,7 @@ $('filtres-btn').addEventListener('click', () => {
 $('search-input').addEventListener('input', afficherGrille);
 $('reset-btn').addEventListener('click', () => {
     serie = 'all';
+    choisirCouleur(null);
     $('search-input').value = '';
     ['style-select', 'year-select', 'shape-select'].forEach(id => { $(id).value = 'all'; });
     afficherSeries();
@@ -190,5 +268,13 @@ document.addEventListener('langue', () => { afficherSeries(); afficherGrille(); 
 
 // Liens directs : portfolio.html?serie=fruits ou ?style=huile-toile
 const parametres = new URLSearchParams(location.search);
-if (Object.hasOwn(SERIES, parametres.get('serie') || '')) serie = parametres.get('serie');
+if (parametres.get('serie') === 'coeurs' || Object.hasOwn(SERIES, parametres.get('serie') || '')) serie = parametres.get('serie');
+// Sélection reçue : portfolio.html?oeuvres=poire-ii-2025,les-oies-2017
+recue = (parametres.get('oeuvres') || '').split(',').filter(f => OEUVRES.some(o => o.fichier === f));
+if (recue.length) serie = 'recue';
+// Depuis l'accueil : ?surprise=1 ou ?visite=1, une fois la langue choisie et la grille affichée
+window.addEventListener('DOMContentLoaded', () => {
+    if (parametres.has('surprise')) surprendre();
+    if (parametres.has('visite')) Visite.lancer(visibles);
+});
 if ([...$('style-select').options].some(o => o.value === parametres.get('style'))) $('style-select').value = parametres.get('style');

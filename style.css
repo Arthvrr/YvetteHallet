@@ -120,6 +120,13 @@ main { max-width: 1400px; margin: 0 auto; padding: 0 var(--marge) 96px; }
 .temoignages blockquote { font-family: var(--titre); font-style: italic; font-size: 1.12rem; line-height: 1.7; }
 .temoignages figcaption { margin-top: 16px; font-size: 0.9rem; color: var(--gris); }
 
+/* L'œuvre du jour */
+.jour { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.jour-image img { width: min(100%, var(--largeur), calc(70vh * var(--ratio))); }
+.jour-date { color: var(--gris); }
+.jour h2 { margin: 12px 0; }
+.jour-details { color: var(--gris); }
+
 /* Le mur : par défaut on le fait défiler à la main ; accueil.js l'épingle et le relie au défilement */
 .mur { --unite: min(0.5vh, 0.42vw); margin: 0 calc(50% - 50vw) 112px; }
 .mur-scene { overflow-x: auto; }
@@ -185,6 +192,28 @@ main { max-width: 1400px; margin: 0 auto; padding: 0 var(--marge) 96px; }
 .oeuvre:hover .oeuvre-titre { color: var(--accent); }
 .oeuvre-details { font-size: 0.86rem; color: var(--gris); margin-top: 3px; line-height: 1.5; }
 
+.couleurs { display: flex; align-items: center; gap: 8px; height: 44px; }
+.couleurs button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--trait); background: var(--c); }
+.couleurs button:hover { outline: 1px solid var(--gris); outline-offset: 2px; }
+.couleurs button[aria-pressed="true"] { outline: 2px solid var(--encre); outline-offset: 3px; }
+.outils { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; margin-bottom: 32px; font-size: 0.95rem; }
+.outils .compteur { margin: 0 auto 0 0; }
+.selection { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 32px; }
+[hidden] { display: none !important; }
+
+/* Coups de cœur */
+.coeur { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--gris); }
+.coeur svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; transition: scale 0.2s; }
+.coeur:hover { color: var(--accent); }
+.coeur:active svg { scale: 0.8; }
+.coeur[aria-pressed="true"] { color: var(--accent); }
+.coeur[aria-pressed="true"] svg { fill: currentColor; }
+.carte { position: relative; min-width: 0; }
+.carte .oeuvre-titre, .carte .oeuvre-details { padding-right: 40px; }
+.carte .coeur { position: absolute; top: 324px; right: -8px; }
+.titre-coeur { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.titre-coeur h1, .titre-coeur h2 { min-width: 0; }
+
 /* --- VISIONNEUSE --- */
 .visionneuse { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--fond); color: var(--encre); overflow-y: auto; }
 .visionneuse::backdrop { background: var(--fond); }
@@ -226,6 +255,33 @@ button.lien { background: none; border-width: 0 0 1px; }
 .g-aide { position: absolute; right: 20px; bottom: 20px; padding: 8px 14px; font-size: 0.88rem; background: var(--fond); pointer-events: none; animation: effacer 0.6s 3.5s ease both; }
 .zoome .g-aide { display: none; }
 @keyframes effacer { to { opacity: 0; visibility: hidden; } }
+
+/* --- VOIR CHEZ VOUS --- */
+.piece { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; overflow: hidden; color: var(--encre); background: linear-gradient(rgb(255 255 255 / 0.1), rgb(0 0 0 / 0.08)) var(--mur); transition: background-color 0.4s; }
+.cv-dessin { display: block; width: 100%; height: 100%; overflow: visible; }
+.cv-tableau { filter: drop-shadow(0 1.5px 2px rgb(0 0 0 / 0.45)); }
+.cv-barre { position: absolute; left: 20px; right: 20px; bottom: 20px; width: fit-content; max-width: calc(100% - 40px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px; padding: 12px 20px; background: var(--fond); }
+.cv-barre p { font-size: 0.86rem; color: var(--gris); }
+.cv-barre em, .vi-cartel em { font-family: var(--titre); font-style: normal; font-size: 1.05rem; color: var(--encre); margin-right: 8px; }
+.cv-murs { display: flex; align-items: center; gap: 10px; }
+.cv-murs button, .cv-murs input { width: 32px; height: 32px; padding: 0; border: 1px solid var(--trait); border-radius: 50%; background: var(--c); cursor: pointer; }
+.cv-murs button[aria-pressed="true"] { outline: 2px solid var(--encre); outline-offset: 2px; }
+.cv-murs input { appearance: none; -webkit-appearance: none; background: conic-gradient(#c33, #cc3, #3c3, #3cc, #33c, #c3c, #c33); overflow: hidden; }
+.cv-murs input::-webkit-color-swatch-wrapper { padding: 0; }
+.cv-murs input::-webkit-color-swatch { border: 0; opacity: 0; }
+.cv-murs input::-moz-color-swatch { border: 0; opacity: 0; }
+
+/* --- VISITE GUIDÉE --- */
+.visite { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; overflow: hidden; color: var(--encre); background: var(--fond); }
+.vi-fond { position: relative; width: 100%; height: 100%; background: var(--fond); }
+.vi-fond img { position: absolute; inset: 5vh 5vw 96px; margin: auto; width: min(90vw, 1.5 * var(--largeur, 1800px)); height: calc(100% - 5vh - 96px); object-fit: contain; opacity: 0; transition: opacity 1.6s ease; }
+.vi-fond img.actif { opacity: 1; }
+.vi-cartel { position: absolute; left: 24px; bottom: 28px; max-width: calc(100% - 220px); font-size: 0.88rem; color: var(--gris); }
+.vi-nav { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 10px; }
+.vi-nav .g-bouton { position: static; }
+.visite .g-bouton { transition: opacity 0.5s; }
+.visite.calme { cursor: none; }
+.visite.calme .g-bouton:not(:focus-visible) { opacity: 0; }
 
 /* --- PAGE D'UNE ŒUVRE --- */
 .fiche { display: grid; grid-template-columns: 1fr 320px; gap: clamp(32px, 5vw, 80px); align-items: center; padding: 8px 0 96px; }
@@ -277,7 +333,7 @@ footer p { border-top: 1px solid var(--trait); padding-top: 24px; }
 
 /* --- TABLETTE ET MOBILE --- */
 @media (max-width: 900px) {
-    .ouverture, .recit, .palmares, .temoignages { grid-template-columns: 1fr; }
+    .ouverture, .recit, .palmares, .temoignages, .jour { grid-template-columns: 1fr; }
     .ouverture { padding-bottom: 80px; }
     .ouverture-image { order: -1; }
     .bloc { padding-bottom: 80px; }
@@ -314,6 +370,14 @@ footer p { border-top: 1px solid var(--trait); padding-top: 24px; }
 
     .grille { grid-template-columns: 1fr 1fr; gap: 36px 16px; }
     .oeuvre-image { height: 180px; margin-bottom: 10px; }
+    .carte .coeur { top: 180px; right: -10px; }
+    .carte .oeuvre-titre, .carte .oeuvre-details { padding-right: 30px; }
+    .outils .compteur { width: 100%; }
+    .vi-cartel { bottom: 76px; max-width: calc(100% - 48px); }
+    .vi-fond img { inset-block: 76px 140px; height: calc(100% - 216px); }
+    .filtres > div { grid-column: 1 / -1; }
+    .couleurs { justify-content: space-between; }
+    .couleurs button { width: 36px; height: 36px; }
     .oeuvre-titre { font-size: 0.98rem; overflow-wrap: anywhere; hyphens: auto; }
     .oeuvre-details { font-size: 0.8rem; }
 

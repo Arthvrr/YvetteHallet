@@ -5,7 +5,7 @@
 // On peut partager un lien directement dans une langue avec ?lang=en ou ?lang=es
 (function () {
     const LANGUES = ['fr', 'en', 'es'];
-    const ATTRIBUTS = ['alt', 'placeholder', 'aria-label', 'href'];
+    const ATTRIBUTS = ['alt', 'placeholder', 'aria-label', 'title', 'href'];
     const demandee = new URLSearchParams(location.search).get('lang');
     const menu = document.getElementById('lang-btn');
     let langue = 'fr';

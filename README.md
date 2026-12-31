@@ -35,6 +35,16 @@ Chaque œuvre a sa propre page dans `oeuvres/`, avec un aperçu quand on partage
 
 ---
 
+Pour le visiteur :
+
+- **Recherche par couleur** : les couleurs dominantes sont calculées à partir des photos par `generer_pages.py`
+- **Mes coups de cœur** : gardés sur son appareil, à envoyer par e-mail ou à partager par un lien
+- **Voir chez vous** : le tableau à l'échelle au-dessus d'un canapé, d'après le champ `dimensions`
+- **Visite guidée** : diaporama en plein écran, `portfolio.html?visite=1` pour le lancer directement
+- **Surprenez-moi** et **l'œuvre du jour** (sur l'accueil, elle change toute seule)
+
+---
+
 ## Modifier le site
 
 - **Corriger une œuvre** (titre, date, série, dimensions) : tout est dans `oeuvres.js`. Ensuite, lancer `python3 generer_pages.py`.

@@ -8,6 +8,7 @@ Ne pas modifier ces fichiers à la main, ils sont réécrits à chaque fois.
 L'en-tête et le pied de page sont repris de portfolio.html.
 """
 import json
+import math
 import re
 from html import escape
 from pathlib import Path
@@ -58,10 +59,46 @@ def couleurs(fichier):
     lab = image.convert("LAB")
     parts = {}
     for l, a, b in zip(*(canal.tobytes() for canal in lab.split())):
-        a, b = (a + 128) % 256, (b + 128) % 256  # Pillow range a et b en signé
         case = (l // 52, a // 14, b // 14)
         parts[case] = parts.get(case, 0) + 1 / 1600
     return parts
+
+
+def teinte(l, a, b):
+    """Nom de la couleur d'un point (l de 0 à 100, a et b de -128 à 127)."""
+    force, angle = math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360
+    if l < 20 and force < 14:
+        return "noir"
+    if force < 11:
+        return "blanc" if l > 80 else "gris"
+    if angle < 12 or angle >= 335:
+        return "rose" if l > 42 else "rouge"
+    if angle < 47:
+        return "rouge" if force > 38 else "brun"
+    if angle < 76:
+        return "orange" if force > 42 else "brun"
+    if angle < 100:
+        return "jaune" if force > 32 else "brun" if l < 60 else "blanc" if l > 80 and force < 16 else "beige"
+    if angle < 190:
+        return "vert"
+    return "bleu" if angle < 300 else "violet"
+
+
+# Part du tableau à partir de laquelle on le retrouve en cherchant cette couleur
+SEUILS = {"rouge": 0.2, "orange": 0.2, "vert": 0.07, "bleu": 0.17, "brun": 0.4, "gris": 0.55, "noir": 0.17}
+
+
+def couleurs_dominantes(fichier):
+    from PIL import Image
+    image = Image.open(RACINE / "peintures" / "mini" / f"{fichier}.webp").convert("RGB").resize((60, 60))
+    parts = dict.fromkeys(SEUILS, 0)
+    for l, a, b in zip(*(canal.tobytes() for canal in image.convert("LAB").split())):
+        nom = teinte(l / 2.55, a - 128, b - 128)  # 128 = gris neutre
+        nom = {"rose": "rouge", "violet": "bleu", "beige": "brun", "jaune": "orange", "blanc": "gris"}.get(nom, nom)
+        parts[nom] += 1 / 3600
+    # La couleur la plus présente compte toujours ; les plus marquées d'abord
+    principale = max(parts, key=parts.get)
+    return sorted((c for c, v in parts.items() if v >= SEUILS[c] or c == principale), key=lambda c: -parts[c])
 
 
 def similaires(oeuvres, nombre=4):
@@ -111,6 +148,11 @@ def page(o, series, oeuvres, proches, entete, pied):
     def ligne(fr, en, es):
         return f'<p data-en="{escape(en)}" data-es="{escape(es)}">{escape(fr)}</p>\n                ' if fr else ""
 
+    # « Voir chez vous » demande une vraie taille (pas une sculpture ni un ensemble de panneaux)
+    chez_vous = ""
+    if o["technique"] != "sculpture" and re.match(r"\d+([.,]\d+)? × \d", dim):
+        chez_vous = f'<button type="button" class="lien chez-vous" data-dimensions="{dim}" data-en="See it in your home" data-es="Ver en su casa">Voir chez vous</button>\n                    '
+
     vignettes = "\n".join(f'''                <a class="oeuvre" href="oeuvres/{x['fichier']}.html">
                     <span class="oeuvre-image"><img src="peintures/mini/{x['fichier']}.webp" alt="" width="{x['l']}" height="{x['h']}" loading="lazy"></span>
                     <span class="oeuvre-titre" data-en="{escape(x['titreEn'])}" data-es="{escape(x['titreEs'])}">{escape(x['titre'])}</span>
@@ -156,12 +198,13 @@ def page(o, series, oeuvres, proches, entete, pied):
                 <img src="peintures/{o['fichier']}.webp" alt="{t}" data-en-alt="{ten}" data-es-alt="{tes}" width="{o['l']}" height="{o['h']}" style="--ratio: {o['l'] / o['h']:.4f}; --largeur: {o['l']}px" fetchpriority="high">
             </div>
             <div>
-                <h1 data-en="{ten}" data-es="{tes}">{t}</h1>
+                <div class="titre-coeur"><h1 data-en="{ten}" data-es="{tes}">{t}</h1><button type="button" class="coeur" data-oeuvre="{o['fichier']}"></button></div>
                 {ligne(o["support"], o["supportEn"], o["supportEs"])}{ligne(dim, dim_en, dim_es)}{ligne(annee or "Date inconnue", annee or "Date unknown", annee or "Fecha desconocida")}{ligne(o.get("note"), o.get("noteEn") or "", o.get("noteEs") or "")}<p class="fiche-serie"><a href="portfolio.html?serie={serie}" data-en="{escape(series[serie][1])}" data-es="{escape(series[serie][2])}">{escape(series[serie][0])}</a></p>
                 <div class="actions">
                     <button type="button" class="lien agrandir" data-en="View full screen" data-es="Ver en pantalla completa">Voir en plein écran</button>
-                    <a class="lien" href="{escape(demande(o['titre'], details, url))}" data-en-href="{escape(demande(o['titreEn'], details_en, url, 'en'))}" data-es-href="{escape(demande(o['titreEs'], details_es, url, 'es'))}" data-en="Enquire about this work" data-es="Consultar sobre esta obra">Se renseigner sur cette œuvre</a>
+                    {chez_vous}<a class="lien" href="{escape(demande(o['titre'], details, url))}" data-en-href="{escape(demande(o['titreEn'], details_en, url, 'en'))}" data-es-href="{escape(demande(o['titreEs'], details_es, url, 'es'))}" data-en="Enquire about this work" data-es="Consultar sobre esta obra">Se renseigner sur cette œuvre</a>
                     <button type="button" class="lien partager" data-url="{url}" data-titre="{t} - Yvette Hallet" data-en="Share" data-es="Compartir">Partager</button>
+                    <a class="lien voir-coeurs" href="portfolio.html?serie=coeurs" hidden></a>
                 </div>
                 <p class="fiche-mail">{MAIL}</p>
             </div>
@@ -182,6 +225,8 @@ def page(o, series, oeuvres, proches, entete, pied):
 
     {pied}
 
+    <script src="coeurs.js"></script>
+    <script src="chez-vous.js"></script>
     <script src="partage.js"></script>
     <script src="plein-ecran.js"></script>
     <script src="i18n.js"></script>
@@ -219,8 +264,9 @@ def main():
 
     proches = similaires(oeuvres)
     (RACINE / "similaires.js").write_text(
-        "// Créé par generer_pages.py, ne pas modifier : les œuvres proches de chaque œuvre\nconst SIMILAIRES = "
-        + json.dumps({f: [x["fichier"] for x in liste] for f, liste in proches.items()}, indent=0) + ";\n", encoding="utf-8")
+        "// Créé par generer_pages.py, ne pas modifier : les œuvres proches et les couleurs dominantes de chaque œuvre\nconst SIMILAIRES = "
+        + json.dumps({f: [x["fichier"] for x in liste] for f, liste in proches.items()}, indent=0) + ";\nconst COULEURS = "
+        + json.dumps({o["fichier"]: couleurs_dominantes(o["fichier"]) for o in oeuvres}).replace("], ", "],\n") + ";\n", encoding="utf-8")
 
     for o in oeuvres:
         (dossier / f"{o['fichier']}.html").write_text(page(o, series, oeuvres, proches[o["fichier"]], entete, pied), encoding="utf-8")

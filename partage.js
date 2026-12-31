@@ -1,9 +1,9 @@
 // Boutons « Partager » : menu de partage du téléphone, ou copie du lien sur ordinateur.
 // L'adresse à partager est dans data-url, le titre dans data-titre.
 const MOTS = {
-    fr: { partager: 'Partager', copier: 'Copiez ce lien :', copie: 'Lien copié' },
-    en: { partager: 'Share', copier: 'Copy this link:', copie: 'Link copied' },
-    es: { partager: 'Compartir', copier: 'Copie este enlace:', copie: 'Enlace copiado' }
+    fr: { copier: 'Copiez ce lien :', copie: 'Lien copié' },
+    en: { copier: 'Copy this link:', copie: 'Link copied' },
+    es: { copier: 'Copie este enlace:', copie: 'Enlace copiado' }
 };
 
 document.querySelectorAll('.partager').forEach(bouton => bouton.addEventListener('click', async () => {
@@ -19,9 +19,11 @@ document.querySelectorAll('.partager').forEach(bouton => bouton.addEventListener
         prompt(t.copier, url);
         return;
     }
+    bouton.avant ??= bouton.textContent;
     bouton.textContent = t.copie;
     clearTimeout(bouton.retour);
     bouton.retour = setTimeout(() => {
-        bouton.textContent = MOTS[document.documentElement.lang].partager;
+        bouton.textContent = bouton.avant;
+        bouton.avant = undefined;
     }, 2000);
 }));

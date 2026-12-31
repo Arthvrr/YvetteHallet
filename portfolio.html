@@ -96,10 +96,30 @@
                     <option value="portrait" data-en="Portrait" data-es="Vertical">Vertical</option>
                 </select>
             </label>
+            <div class="filtre">
+                <span id="couleur-nom" data-en="Colour" data-es="Color">Couleur</span>
+                <div class="couleurs" id="couleurs" role="group" aria-labelledby="couleur-nom">
+                    <button type="button" data-couleur="rouge" style="--c: #c22a26" aria-pressed="false" aria-label="Rouge" data-en-aria-label="Red" data-es-aria-label="Rojo" title="Rouge" data-en-title="Red" data-es-title="Rojo"></button>
+                    <button type="button" data-couleur="orange" style="--c: #e39a2d" aria-pressed="false" aria-label="Jaune et orange" data-en-aria-label="Yellow and orange" data-es-aria-label="Amarillo y naranja" title="Jaune et orange" data-en-title="Yellow and orange" data-es-title="Amarillo y naranja"></button>
+                    <button type="button" data-couleur="vert" style="--c: #74904a" aria-pressed="false" aria-label="Vert" data-en-aria-label="Green" data-es-aria-label="Verde" title="Vert" data-en-title="Green" data-es-title="Verde"></button>
+                    <button type="button" data-couleur="bleu" style="--c: #3d70a6" aria-pressed="false" aria-label="Bleu" data-en-aria-label="Blue" data-es-aria-label="Azul" title="Bleu" data-en-title="Blue" data-es-title="Azul"></button>
+                    <button type="button" data-couleur="brun" style="--c: #86593c" aria-pressed="false" aria-label="Brun" data-en-aria-label="Brown" data-es-aria-label="Marrón" title="Brun" data-en-title="Brown" data-es-title="Marrón"></button>
+                    <button type="button" data-couleur="gris" style="--c: #c6c4c0" aria-pressed="false" aria-label="Gris et blanc" data-en-aria-label="Grey and white" data-es-aria-label="Gris y blanco" title="Gris et blanc" data-en-title="Grey and white" data-es-title="Gris y blanco"></button>
+                    <button type="button" data-couleur="noir" style="--c: #1c1b1a" aria-pressed="false" aria-label="Noir" data-en-aria-label="Black" data-es-aria-label="Negro" title="Noir" data-en-title="Black" data-es-title="Negro"></button>
+                </div>
+            </div>
             <button type="button" class="reset-btn" id="reset-btn" data-en="Reset" data-es="Ver todo">Tout voir</button>
         </div>
 
-        <p class="compteur" id="compteur" aria-live="polite"></p>
+        <div class="outils">
+            <p class="compteur" id="compteur" aria-live="polite"></p>
+            <button type="button" class="lien" id="surprise" data-en="Surprise me" data-es="Sorpréndame">Surprenez-moi</button>
+            <button type="button" class="lien" id="visite-btn" data-en="Guided tour" data-es="Visita guiada">Visite guidée</button>
+        </div>
+        <div class="selection" id="selection" hidden>
+            <a class="lien" id="selection-mail" href="contact.html" data-en="Send my selection to Yvette" data-es="Enviar mi selección a Yvette">Envoyer ma sélection à Yvette</a>
+            <button type="button" class="lien partager" id="selection-partager" data-en="Share my selection" data-es="Compartir mi selección">Partager ma sélection</button>
+        </div>
         <div class="grille" id="grille"></div>
 
         <dialog class="visionneuse" id="visionneuse" aria-labelledby="v-titre">
@@ -108,13 +128,14 @@
             <div class="v-contenu">
                 <div class="v-cadre"><img id="v-image" alt=""></div>
                 <div class="v-infos">
-                    <h2 id="v-titre"></h2>
+                    <div class="titre-coeur"><h2 id="v-titre"></h2><button type="button" class="coeur" id="v-coeur"></button></div>
                     <p id="v-support"></p>
                     <p id="v-dimensions"></p>
                     <p id="v-annee"></p>
                     <p id="v-note"></p>
                     <div class="actions">
                         <button type="button" class="lien agrandir" data-en="View full screen" data-es="Ver en pantalla completa">Voir en plein écran</button>
+                        <button type="button" class="lien chez-vous" id="v-chez-vous" data-en="See it in your home" data-es="Ver en su casa">Voir chez vous</button>
                         <a class="lien" id="v-demande" href="contact.html" data-en="Enquire about this work" data-es="Consultar sobre esta obra">Se renseigner sur cette œuvre</a>
                         <button type="button" class="lien partager" id="v-partager" data-en="Share" data-es="Compartir">Partager</button>
                         <a class="lien" id="v-page" href="portfolio.html" data-en="Open its page" data-es="Abrir su página">Ouvrir sa page</a>
@@ -139,7 +160,10 @@
 
     <script src="oeuvres.js"></script>
     <script src="similaires.js"></script>
+    <script src="coeurs.js"></script>
+    <script src="chez-vous.js"></script>
     <script src="portfolio.js"></script>
+    <script src="visite.js"></script>
     <script src="partage.js"></script>
     <script src="plein-ecran.js"></script>
     <script src="i18n.js"></script>
